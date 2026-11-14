@@ -83,7 +83,6 @@ impl Report {
             ("documents", bundle.documents.len()),
             ("ability_scores", bundle.ability_scores.len()),
             ("skills", bundle.skills.len()),
-            ("alignments", bundle.alignments.len()),
             ("damage_types", bundle.damage_types.len()),
             ("conditions", bundle.conditions.len()),
             ("languages", bundle.languages.len()),
@@ -394,10 +393,6 @@ fn build_bundle(
         .collect();
 
     let ability_recs: Vec<v2::AbilityRec> = fetcher.fetch_all(&format!("{API}/v2/abilities/"))?;
-    let modifier_table: Value = (1..=30)
-        .map(|score| (score.to_string(), Value::from((score - 10) / 2)))
-        .collect::<serde_json::Map<_, _>>()
-        .into();
     let ability_scores: Vec<AbilityScoreEntry> = ability_recs
         .iter()
         .filter_map(|r| {
@@ -410,31 +405,6 @@ fn build_bundle(
                 key: r.key.clone(),
                 short_name: r.key.to_uppercase(),
                 description: pick_desc(&r.descriptions),
-                modifier_table: modifier_table.clone(),
-                is_restricted: false,
-                created_at: epoch,
-                updated_at: epoch,
-            })
-        })
-        .collect();
-
-    let alignment_recs: Vec<v2::AlignmentRec> =
-        fetcher.fetch_all(&format!("{API}/v2/alignments/"))?;
-    let alignments: Vec<Alignment> = alignment_recs
-        .iter()
-        .filter_map(|r| {
-            let name = map::alignment_from_key(&r.key).ok()?;
-            Some(Alignment {
-                uuid: content_uuid("alignment", &r.key),
-                content_module_uuid: module_uuid,
-                name,
-                slug: slug_from_key(&r.key),
-                key: r.key.clone(),
-                is_lawful: r.societal_attitude == "lawful",
-                is_neutral: r.societal_attitude == "neutral" || r.morality == "neutral",
-                is_chaotic: r.societal_attitude == "chaotic",
-                is_good: r.morality == "good",
-                is_evil: r.morality == "evil",
                 is_restricted: false,
                 created_at: epoch,
                 updated_at: epoch,
@@ -1145,7 +1115,6 @@ fn build_bundle(
         documents,
         ability_scores,
         skills,
-        alignments,
         damage_types,
         conditions,
         languages,
@@ -1323,7 +1292,6 @@ fn sort_bundle(bundle: &mut ContentBundle) {
     bundle.documents.sort_by(|a, b| a.key.cmp(&b.key));
     bundle.ability_scores.sort_by(|a, b| a.key.cmp(&b.key));
     bundle.skills.sort_by(|a, b| a.key.cmp(&b.key));
-    bundle.alignments.sort_by(|a, b| a.key.cmp(&b.key));
     bundle.damage_types.sort_by(|a, b| a.key.cmp(&b.key));
     bundle.conditions.sort_by(|a, b| a.key.cmp(&b.key));
     bundle.languages.sort_by(|a, b| a.key.cmp(&b.key));

@@ -28,6 +28,7 @@ pub struct Background {
     pub desc: String,
     #[serde(default)]
     pub benefits: Vec<BackgroundBenefit>,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,

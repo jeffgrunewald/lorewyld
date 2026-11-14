@@ -23,6 +23,68 @@ String formatChallengeRating(num cr) {
   return cr == cr.truncate() ? '${cr.truncate()}' : '$cr';
 }
 
+String _formatNum(num n) => n == n.truncate() ? '${n.truncate()}' : '$n';
+
+/// AC line from the structured armor fields: "+2" for a shield, otherwise
+/// "14", "11 + Dex modifier", or "14 + Dex modifier (max 2)".
+String? armorClassText(Map<String, dynamic> r) {
+  final base = r['ac_base'];
+  if (base is! num) return null;
+  if (r['category'] == 'shield') return '+${_formatNum(base)}';
+  if (r['ac_add_dexmod'] != true) return _formatNum(base);
+  final cap = r['ac_cap_dexmod'];
+  return '${_formatNum(base)} + Dex modifier${cap is num ? ' (max ${_formatNum(cap)})' : ''}';
+}
+
+const _rangeKinds = {
+  'self': 'Self',
+  'touch': 'Touch',
+  'sight': 'Sight',
+  'unlimited': 'Unlimited',
+  'special': 'Special',
+};
+const _feetPerMile = 5280;
+
+/// Range line from range + range_unit ("60 feet", "1 mile", "Self").
+/// range_text is only present when the pair can't express the range.
+String? spellRangeText(Map<String, dynamic> r) {
+  if (r['range_text'] case final String text when text.isNotEmpty) return text;
+  if (_rangeKinds[r['range_unit']] case final String kind) return kind;
+  final range = r['range'];
+  if (range is! num || range <= 0) return null;
+  final miles = r['range_unit'] == 'miles'
+      ? range
+      : range % _feetPerMile == 0
+      ? range / _feetPerMile
+      : null;
+  if (miles == null) return '${_formatNum(range)} feet';
+  return miles == 1 ? '1 mile' : '${_formatNum(miles)} miles';
+}
+
+const _countWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
+
+/// "Choose two from Animal Handling, Athletics, and Survival".
+String? skillChoiceText(Object? choice) {
+  if (choice case {
+    'choose': final int choose,
+    'from': final List<dynamic> from,
+  } when choose > 0 && from.isNotEmpty) {
+    final names = [
+      for (final skill in from)
+        '$skill'
+            .split(' ')
+            .map((w) => w == 'of' ? w : w[0].toUpperCase() + w.substring(1))
+            .join(' '),
+    ];
+    final list = names.length > 1
+        ? '${names.sublist(0, names.length - 1).join(', ')}${names.length > 2 ? ',' : ''} and ${names.last}'
+        : names.first;
+    final count = choose < _countWords.length ? _countWords[choose] : '$choose';
+    return 'Choose $count from $list';
+  }
+  return null;
+}
+
 /// uuid → name maps for the lookup tables referenced by major content,
 /// loaded whole once per screen (each is at most a few dozen rows).
 class ContentLookups {
@@ -194,8 +256,10 @@ final compendiumCategories = <CompendiumCategory>[
     table: 'feat',
     label: 'Feats',
     icon: Icons.military_tech_outlined,
-    subtitle: (r, l) =>
-        r['has_prerequisite'] == true ? '${r['prerequisite']}' : null,
+    subtitle: (r, l) => switch (r['prerequisite']) {
+      final String p when p.isNotEmpty => p,
+      _ => null,
+    },
   ),
   CompendiumCategory(
     table: 'item',
@@ -224,7 +288,7 @@ final compendiumCategories = <CompendiumCategory>[
     icon: Icons.security_outlined,
     subtitle: (r, l) => [
       if (r['category'] case final String c) humanizeSlug(c),
-      if (r['ac_display'] case final String ac) 'AC $ac',
+      if (armorClassText(r) case final String ac) 'AC $ac',
     ].join(' · '),
   ),
   CompendiumCategory(

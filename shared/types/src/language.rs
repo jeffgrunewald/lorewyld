@@ -23,6 +23,7 @@ pub struct Language {
     /// Key of the language whose script this one uses, when written.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub script: Option<String>,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,

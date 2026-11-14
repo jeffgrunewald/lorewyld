@@ -227,6 +227,24 @@ fn rarity_options() -> Vec<EnumOption> {
     .collect()
 }
 
+fn range_unit_options() -> Vec<EnumOption> {
+    [
+        ("feet", "Feet"),
+        ("miles", "Miles"),
+        ("self", "Self"),
+        ("touch", "Touch"),
+        ("sight", "Sight"),
+        ("unlimited", "Unlimited"),
+        ("special", "Special"),
+    ]
+    .into_iter()
+    .map(|(v, l)| EnumOption {
+        value: v.into(),
+        label: l.into(),
+    })
+    .collect()
+}
+
 fn armor_category_options() -> Vec<EnumOption> {
     [
         ("light", "Light"),
@@ -406,9 +424,10 @@ fn spell_fields() -> Vec<FieldDef> {
             "e.g. \"1 action\", \"1 bonus action\".",
         ),
         with_help(
-            text("range_text", "Range", false),
-            "e.g. \"60 feet\", \"Self\".",
+            float("range", "Range", false, Some(0.0), None),
+            "Distance in the range unit; 0 for Self, Touch, Sight, Unlimited, or Special.",
         ),
+        select_enum("range_unit", "Range unit", false, range_unit_options()),
         text("duration", "Duration", true),
         boolean("concentration", "Concentration"),
         boolean("ritual", "Ritual"),
@@ -535,7 +554,7 @@ fn class_fields() -> Vec<FieldDef> {
             "features",
             "Features",
             serde_json::json!([]),
-            "Array of { key, name, desc, gained_at } class features.",
+            "Array of { name, desc, gained_at } class features.",
         ),
     ]
 }
@@ -591,8 +610,10 @@ fn feat_fields() -> Vec<FieldDef> {
             "e.g. \"GENERAL\", \"ORIGIN\".",
         ),
         markdown("desc", "Description", true),
-        boolean("has_prerequisite", "Has prerequisite"),
-        text("prerequisite", "Prerequisite", false),
+        with_help(
+            text("prerequisite", "Prerequisite", false),
+            "Leave empty when the feat has no prerequisite.",
+        ),
         json_field(
             "benefits",
             "Benefits",
@@ -634,10 +655,6 @@ fn armor_fields() -> Vec<FieldDef> {
         int("ac_base", "Base AC", true, Some(0), None),
         boolean("ac_add_dexmod", "Adds Dex modifier"),
         int("ac_cap_dexmod", "Max Dex bonus", false, None, None),
-        with_help(
-            text("ac_display", "AC display", true),
-            "e.g. \"14 + Dex modifier (max 2)\".",
-        ),
         boolean("grants_stealth_disadvantage", "Stealth disadvantage"),
         int(
             "strength_score_required",
@@ -838,7 +855,7 @@ pub fn default_record(category: &str) -> Option<Value> {
         "spell" => serde_json::json!({
             "uuid": NIL, "content_module_uuid": NIL, "document_uuid": NIL,
             "name": "", "slug": "", "key": "", "level": 0, "school": NIL,
-            "concentration": false, "casting_time": "", "range": 0.0,
+            "concentration": false, "casting_time": "", "range": 0.0, "range_unit": "self",
             "duration": "", "verbal": false, "somatic": false, "material": false,
             "description": "", "is_restricted": false,
             "created_at": EPOCH, "updated_at": EPOCH
@@ -846,10 +863,9 @@ pub fn default_record(category: &str) -> Option<Value> {
         "creature" => serde_json::json!({
             "uuid": NIL, "content_module_uuid": NIL, "document_uuid": NIL,
             "name": "", "slug": "", "key": "", "type": NIL, "size": NIL,
-            "alignment": "", "challenge_rating": 0.0, "proficiency_bonus": 2,
-            "experience_points": 0, "armor_class": 10, "hit_points": 1,
+            "alignment": "", "challenge_rating": 0.0, "experience_points": 0, "armor_class": 10, "hit_points": 1,
             "hit_dice": "", "speed": { "walk": 30 },
-            "ability_scores": abilities, "modifiers": zero_abilities,
+            "ability_scores": abilities,
             "senses": { "passive_perception": 10 }, "languages": "",
             "is_restricted": false, "created_at": EPOCH, "updated_at": EPOCH
         }),
@@ -887,7 +903,7 @@ pub fn default_record(category: &str) -> Option<Value> {
         "armor" => serde_json::json!({
             "uuid": NIL, "content_module_uuid": NIL, "document_uuid": NIL,
             "name": "", "slug": "", "key": "", "category": "light", "ac_base": 10,
-            "ac_add_dexmod": false, "ac_display": "",
+            "ac_add_dexmod": false,
             "grants_stealth_disadvantage": false,
             "is_restricted": false, "created_at": EPOCH, "updated_at": EPOCH
         }),

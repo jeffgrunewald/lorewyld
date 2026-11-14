@@ -1,9 +1,9 @@
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    AbilityScoreEntry, Alignment, Armor, Background, Class, Condition, ContentModule, Creature,
-    CreatureType, DamageType, Document, Environment, Feat, Item, ItemCategory, Language, License,
-    Publisher, SchemaVersion, Size, Skill, Species, Spell, SpellSchool, Weapon, WeaponPropertyDef,
+    AbilityScoreEntry, Armor, Background, Class, Condition, ContentModule, Creature, CreatureType,
+    DamageType, Document, Environment, Feat, Item, ItemCategory, Language, License, Publisher,
+    SchemaVersion, Size, Skill, Species, Spell, SpellSchool, Weapon, WeaponPropertyDef,
 };
 
 /// A complete, self-describing import package.
@@ -29,8 +29,6 @@ pub struct ContentBundle {
     pub ability_scores: Vec<AbilityScoreEntry>,
     #[serde(default)]
     pub skills: Vec<Skill>,
-    #[serde(default)]
-    pub alignments: Vec<Alignment>,
     #[serde(default)]
     pub damage_types: Vec<DamageType>,
     #[serde(default)]

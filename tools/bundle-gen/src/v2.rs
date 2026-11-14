@@ -323,8 +323,6 @@ pub struct CreatureRec {
     pub size: Stub,
     pub challenge_rating: f64,
     #[serde(default)]
-    pub proficiency_bonus: Option<i32>,
-    #[serde(default)]
     pub experience_points: Option<i32>,
     #[serde(default, deserialize_with = "null_default")]
     pub alignment: String,
@@ -340,8 +338,6 @@ pub struct CreatureRec {
     pub hit_dice: String,
     #[serde(default)]
     pub ability_scores: AbilityMap,
-    #[serde(default)]
-    pub modifiers: AbilityMap,
     #[serde(default, deserialize_with = "null_default")]
     pub initiative_bonus: i32,
     #[serde(default)]
@@ -377,8 +373,6 @@ pub struct FeatureLevelRec {
 
 #[derive(Debug, Deserialize)]
 pub struct ClassFeatureRec {
-    #[serde(default, deserialize_with = "null_default")]
-    pub key: String,
     pub name: String,
     #[serde(default, deserialize_with = "null_default")]
     pub desc: String,
@@ -386,14 +380,6 @@ pub struct ClassFeatureRec {
     pub feature_type: Option<String>,
     #[serde(default)]
     pub gained_at: Vec<FeatureLevelRec>,
-}
-
-#[derive(Debug, Default, Deserialize)]
-pub struct HitPointsRec {
-    #[serde(default, deserialize_with = "null_default")]
-    pub hit_points_at_1st_level: String,
-    #[serde(default, deserialize_with = "null_default")]
-    pub hit_points_at_higher_levels: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -409,8 +395,6 @@ pub struct ClassRec {
     pub caster_type: Option<String>,
     #[serde(default)]
     pub saving_throws: Vec<Stub>,
-    #[serde(default)]
-    pub hit_points: HitPointsRec,
     #[serde(default)]
     pub subclass_of: Option<Stub>,
     #[serde(default)]
@@ -515,8 +499,6 @@ pub struct ArmorRec {
     #[serde(default)]
     pub ac_cap_dexmod: Option<i32>,
     #[serde(default, deserialize_with = "null_default")]
-    pub ac_display: String,
-    #[serde(default, deserialize_with = "null_default")]
     pub grants_stealth_disadvantage: bool,
     #[serde(default)]
     pub strength_score_required: Option<i32>,
@@ -605,15 +587,6 @@ pub struct AbilityRec {
     pub name: String,
     #[serde(default)]
     pub descriptions: Vec<EditionDesc>,
-}
-
-#[derive(Debug, Deserialize)]
-pub struct AlignmentRec {
-    pub key: String,
-    #[serde(default, deserialize_with = "null_default")]
-    pub morality: String,
-    #[serde(default, deserialize_with = "null_default")]
-    pub societal_attitude: String,
 }
 
 #[derive(Debug, Deserialize)]

@@ -36,6 +36,7 @@ pub struct CreatureType {
     pub key: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -53,6 +54,7 @@ pub struct Environment {
     pub key: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -163,8 +165,9 @@ pub struct Creature {
     /// values outside the nine-point grid.
     pub alignment: String,
     /// Numeric CR; fractional values are exact (0.125 = 1/8).
+    /// Proficiency bonus is derived from this value; it is not stored.
     pub challenge_rating: f32,
-    pub proficiency_bonus: i32,
+    /// Stored, not derived: CR 0 is either 0 or 10 XP.
     pub experience_points: i32,
     pub armor_class: i32,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -173,10 +176,8 @@ pub struct Creature {
     /// Dice expression, e.g. `"18d10+72"`.
     pub hit_dice: String,
     pub speed: MovementSpeed,
+    /// Modifiers are derived from these scores; they are not stored.
     pub ability_scores: AbilityScores,
-    /// Derived modifiers, supplied explicitly so consumers don't
-    /// re-derive them.
-    pub modifiers: AbilityScores,
     #[serde(default)]
     pub initiative_bonus: i32,
     /// Proficient saving throws only.
@@ -187,22 +188,23 @@ pub struct Creature {
     pub skill_bonuses: Vec<NamedModifier>,
     #[serde(default)]
     pub damage_resistances: Vec<DamageTypeName>,
-    /// Conditional prose the typed array can't carry (e.g.
-    /// "bludgeoning from nonmagical attacks").
+    /// Only what the typed array can't carry (e.g. "bludgeoning, piercing,
+    /// and slashing from nonmagical attacks"). Never restates the list:
+    /// clients render `damage_resistances` joined, then this note.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub damage_resistances_display: Option<String>,
+    pub damage_resistances_note: Option<String>,
     #[serde(default)]
     pub damage_vulnerabilities: Vec<DamageTypeName>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub damage_vulnerabilities_display: Option<String>,
+    pub damage_vulnerabilities_note: Option<String>,
     #[serde(default)]
     pub damage_immunities: Vec<DamageTypeName>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub damage_immunities_display: Option<String>,
+    pub damage_immunities_note: Option<String>,
     #[serde(default)]
     pub condition_immunities: Vec<ConditionName>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub condition_immunities_display: Option<String>,
+    pub condition_immunities_note: Option<String>,
     pub senses: Senses,
     /// Free-text language list as printed in the SRD.
     #[serde(default)]
@@ -221,6 +223,7 @@ pub struct Creature {
     /// Environment keys the creature appears in.
     #[serde(default)]
     pub environments: Vec<String>,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,

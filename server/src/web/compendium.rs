@@ -386,7 +386,7 @@ const ENTRY_SCRIPT: &str = r#"
         switch (table) {
             case 'spell':
                 if (typeof r.casting_time === 'string') push('Casting time', C.humanizeSlug(r.casting_time));
-                if (typeof r.range_text === 'string') push('Range', r.range_text);
+                push('Range', C.spellRangeText(r));
                 if (typeof r.duration === 'string') push('Duration', C.humanizeSlug(r.duration));
                 push('Components', spellComponents(r));
                 if (r.concentration === true) push('Concentration', 'Yes');
@@ -422,7 +422,7 @@ const ENTRY_SCRIPT: &str = r#"
                 }
                 if (typeof r.prof_armor === 'string') push('Armor', r.prof_armor);
                 if (typeof r.prof_weapons === 'string') push('Weapons', r.prof_weapons);
-                if (typeof r.prof_skills === 'string') push('Skills', r.prof_skills);
+                push('Skills', C.skillChoiceText(r.prof_skills));
                 break;
             case 'species':
                 push('Size', lookups.nameOf(lookups.sizes, r.size));
@@ -430,7 +430,7 @@ const ENTRY_SCRIPT: &str = r#"
                 if (typeof r.asi_desc === 'string') push('Ability scores', r.asi_desc);
                 break;
             case 'feat':
-                if (r.has_prerequisite === true) push('Prerequisite', r.prerequisite);
+                push('Prerequisite', r.prerequisite);
                 break;
             case 'item':
                 push('Category', lookups.nameOf(lookups.itemCategories, r.category_uuid));
@@ -448,7 +448,7 @@ const ENTRY_SCRIPT: &str = r#"
                 break;
             case 'armor':
                 if (typeof r.category === 'string') push('Category', C.humanizeSlug(r.category));
-                if (typeof r.ac_display === 'string') push('Armor class', r.ac_display);
+                if (typeof r.ac_base === 'number') push('Armor class', C.armorClassText(r));
                 if (r.grants_stealth_disadvantage === true) push('Stealth', 'Disadvantage');
                 break;
         }

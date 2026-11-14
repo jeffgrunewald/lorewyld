@@ -49,6 +49,48 @@ window.lwContent = (function () {
         return Number.isInteger(cr) ? String(cr) : String(cr);
     }
 
+    /* AC line from the structured armor fields: "+2" for a shield,
+     * otherwise "14", "11 + Dex modifier", or "14 + Dex modifier (max 2)". */
+    function armorClassText(r) {
+        if (r.category === 'shield') return '+' + r.ac_base;
+        if (r.ac_add_dexmod !== true) return String(r.ac_base);
+        const cap = typeof r.ac_cap_dexmod === 'number' ? ' (max ' + r.ac_cap_dexmod + ')' : '';
+        return r.ac_base + ' + Dex modifier' + cap;
+    }
+
+    const RANGE_KINDS = {
+        self: 'Self', touch: 'Touch', sight: 'Sight', unlimited: 'Unlimited', special: 'Special',
+    };
+    const FEET_PER_MILE = 5280;
+
+    /* Range line from range + range_unit ("60 feet", "1 mile", "Self").
+     * range_text is only present when the pair can't express the range. */
+    function spellRangeText(r) {
+        if (typeof r.range_text === 'string' && r.range_text) return r.range_text;
+        if (RANGE_KINDS[r.range_unit]) return RANGE_KINDS[r.range_unit];
+        if (typeof r.range !== 'number' || r.range <= 0) return '';
+        const miles = r.range_unit === 'miles' ? r.range
+            : r.range % FEET_PER_MILE === 0 ? r.range / FEET_PER_MILE : null;
+        if (miles === null) return r.range + ' feet';
+        return miles === 1 ? '1 mile' : miles + ' miles';
+    }
+
+    const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
+
+    /* "Choose two from Animal Handling, Athletics, and Survival". */
+    function skillChoiceText(choice) {
+        if (!choice || !Array.isArray(choice.from) || !choice.from.length || !choice.choose) return '';
+        const names = choice.from.map(function (skill) {
+            return String(skill).split(' ').map(function (w) {
+                return w === 'of' ? w : w[0].toUpperCase() + w.slice(1);
+            }).join(' ');
+        });
+        const list = names.length > 1
+            ? names.slice(0, -1).join(', ') + (names.length > 2 ? ',' : '') + ' and ' + names[names.length - 1]
+            : names[0];
+        return 'Choose ' + (COUNT_WORDS[choice.choose] || choice.choose) + ' from ' + list;
+    }
+
     function authHeaders() {
         return window.lw && window.lw.authHeaders ? window.lw.authHeaders() : {};
     }
@@ -224,7 +266,7 @@ window.lwContent = (function () {
             label: 'Feats',
             glyph: '🎖',
             subtitle: function (r) {
-                return r.has_prerequisite && r.prerequisite ? String(r.prerequisite) : null;
+                return typeof r.prerequisite === 'string' && r.prerequisite ? r.prerequisite : null;
             },
         },
         {
@@ -258,7 +300,7 @@ window.lwContent = (function () {
             subtitle: function (r) {
                 return joinParts([
                     typeof r.category === 'string' ? humanizeSlug(r.category) : null,
-                    typeof r.ac_display === 'string' ? 'AC ' + r.ac_display : null,
+                    typeof r.ac_base === 'number' ? 'AC ' + armorClassText(r) : null,
                 ]);
             },
         },
@@ -1281,6 +1323,9 @@ window.lwContent = (function () {
         categoryPlural: categoryPlural,
         spellLevelLabel: spellLevelLabel,
         formatChallengeRating: formatChallengeRating,
+        armorClassText: armorClassText,
+        spellRangeText: spellRangeText,
+        skillChoiceText: skillChoiceText,
         fetchJson: fetchJson,
         fetchTable: fetchTable,
         fetchEntry: fetchEntry,

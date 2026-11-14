@@ -55,6 +55,7 @@ pub struct Species {
     pub languages_additional: Option<ChoiceFrom>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub vision_base: Option<Senses>,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,

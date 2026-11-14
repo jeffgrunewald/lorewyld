@@ -29,6 +29,12 @@ pub fn content_uuid(type_tag: &str, key: &str) -> Uuid {
     )
 }
 
+/// `skip_serializing_if` predicate for `is_restricted`: open content
+/// (SRD/OGL/CC) omits the flag; only restricted records carry `true`.
+pub fn is_false(value: &bool) -> bool {
+    !*value
+}
+
 /// One of the six core ability scores.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -53,22 +59,6 @@ pub struct AbilityScores {
     pub intelligence: i32,
     pub wisdom: i32,
     pub charisma: i32,
-}
-
-/// One of the nine SRD alignment values on the law/chaos × good/evil axes.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum AlignmentName {
-    LawfulGood,
-    NeutralGood,
-    ChaoticGood,
-    LawfulNeutral,
-    TrueNeutral,
-    ChaoticNeutral,
-    LawfulEvil,
-    NeutralEvil,
-    ChaoticEvil,
-    Unaligned,
 }
 
 /// SRD damage type enum. Used by weapons, spells, and monster
@@ -158,9 +148,8 @@ pub struct MovementSpeed {
     pub hover: bool,
 }
 
-/// Senses with numeric range (feet) and a free-text human-readable
-/// summary that the SRD prints inline (e.g.
-/// `"darkvision 60 ft., passive Perception 10"`).
+/// Senses with numeric range (feet). Clients render the stat-block line
+/// (e.g. `"darkvision 60 ft., passive Perception 10"`) from these values.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct Senses {
     pub passive_perception: i32,
@@ -172,8 +161,6 @@ pub struct Senses {
     pub tremorsense: i32,
     #[serde(default)]
     pub truesight: i32,
-    #[serde(default)]
-    pub summary: String,
 }
 
 /// Generic "choose N from a list" pattern that appears for skill,
@@ -182,10 +169,6 @@ pub struct Senses {
 pub struct ChoiceFrom {
     pub choose: u32,
     pub from: Vec<String>,
-    /// Optional human-readable rendering of the choice (e.g.
-    /// "Two of your choice").
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
 }
 
 /// Optional named modifier — used for saving-throw and skill bonuses
@@ -224,30 +207,7 @@ pub struct AbilityScoreEntry {
     pub key: String,
     pub short_name: String,
     pub description: String,
-    /// Mapping of raw score values (3–30) to modifiers (-5..=+10).
-    /// Stored as JSON because the table is short and consumers want
-    /// it as a literal `{score: modifier}` map.
-    pub modifier_table: Json,
-    pub is_restricted: bool,
-    pub created_at: Timestamp,
-    pub updated_at: Timestamp,
-}
-
-/// SRD alignment lookup row. Boolean axes match the README schema and
-/// support partial-alignment queries (e.g. `is_evil=true`).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Alignment {
-    pub uuid: EntityId,
-    pub content_module_uuid: EntityId,
-    pub name: AlignmentName,
-    pub slug: String,
-    /// Stable external identifier (Open5e key for imported content).
-    pub key: String,
-    pub is_lawful: bool,
-    pub is_neutral: bool,
-    pub is_chaotic: bool,
-    pub is_good: bool,
-    pub is_evil: bool,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -268,6 +228,7 @@ pub struct Size {
     /// Diameter of the space the creature controls, in feet.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub space_diameter: Option<f64>,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -284,6 +245,7 @@ pub struct Skill {
     pub key: String,
     pub ability: AbilityScore,
     pub description: String,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -305,6 +267,7 @@ pub struct DamageType {
     /// Other damage types immune to this one.
     #[serde(default)]
     pub immunities_against: Vec<DamageTypeName>,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -325,5 +288,51 @@ mod tests {
         );
         assert_ne!(a, content_uuid("creature", "srd-2024_fireball"));
         assert_ne!(a, content_uuid("spell", "srd_fireball"));
+    }
+
+    fn ability_score_entry(is_restricted: bool) -> AbilityScoreEntry {
+        AbilityScoreEntry {
+            uuid: content_uuid("ability_score", "str"),
+            content_module_uuid: content_uuid("content_module", "srd"),
+            name: AbilityScore::Strength,
+            slug: "str".into(),
+            key: "str".into(),
+            short_name: "STR".into(),
+            description: String::new(),
+            is_restricted,
+            created_at: Timestamp::default(),
+            updated_at: Timestamp::default(),
+        }
+    }
+
+    #[test]
+    fn open_content_omits_is_restricted_and_defaults_to_false() {
+        let open = ability_score_entry(false);
+
+        let json = serde_json::to_value(&open).unwrap();
+        let mut stripped = json.clone();
+        stripped.as_object_mut().unwrap().remove("is_restricted");
+
+        assert!(json.get("is_restricted").is_none());
+        assert_eq!(
+            serde_json::from_value::<AbilityScoreEntry>(stripped).unwrap(),
+            open
+        );
+    }
+
+    #[test]
+    fn restricted_content_serializes_is_restricted() {
+        let restricted = ability_score_entry(true);
+
+        let json = serde_json::to_value(&restricted).unwrap();
+
+        assert_eq!(
+            json.get("is_restricted"),
+            Some(&serde_json::Value::Bool(true))
+        );
+        assert_eq!(
+            serde_json::from_value::<AbilityScoreEntry>(json).unwrap(),
+            restricted
+        );
     }
 }

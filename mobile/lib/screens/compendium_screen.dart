@@ -629,7 +629,7 @@ class CompendiumEntryScreen extends StatelessWidget {
         return [
           if (r['casting_time'] case final String v)
             ('Casting time', humanizeSlug(v)),
-          if (r['range_text'] case final String v) ('Range', v),
+          if (spellRangeText(r) case final String v) ('Range', v),
           if (r['duration'] case final String v) ('Duration', humanizeSlug(v)),
           ('Components', _spellComponents(r)),
           if (r['concentration'] == true) ('Concentration', 'Yes'),
@@ -665,7 +665,8 @@ class CompendiumEntryScreen extends StatelessWidget {
           if (r['prof_saving_throws'] case final String v) ('Saving throws', v),
           if (r['prof_armor'] case final String v) ('Armor', v),
           if (r['prof_weapons'] case final String v) ('Weapons', v),
-          if (r['prof_skills'] case final String v) ('Skills', v),
+          if (skillChoiceText(r['prof_skills']) case final String v)
+            ('Skills', v),
         ];
       case 'species':
         return [
@@ -677,8 +678,8 @@ class CompendiumEntryScreen extends StatelessWidget {
         ];
       case 'feat':
         return [
-          if (r['has_prerequisite'] == true)
-            ('Prerequisite', '${r['prerequisite']}'),
+          if (r['prerequisite'] case final String v when v.isNotEmpty)
+            ('Prerequisite', v),
         ];
       case 'item':
         return [
@@ -702,7 +703,7 @@ class CompendiumEntryScreen extends StatelessWidget {
       case 'armor':
         return [
           if (r['category'] case final String v) ('Category', humanizeSlug(v)),
-          if (r['ac_display'] case final String v) ('Armor class', v),
+          if (armorClassText(r) case final String v) ('Armor class', v),
           if (r['grants_stealth_disadvantage'] == true)
             ('Stealth', 'Disadvantage'),
         ];

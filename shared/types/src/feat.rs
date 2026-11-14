@@ -25,12 +25,12 @@ pub struct Feat {
     /// Feat category, e.g. `"GENERAL"`, `"ORIGIN"`, `"FIGHTING_STYLE"`.
     #[serde(default, rename = "type", skip_serializing_if = "Option::is_none")]
     pub kind: Option<String>,
-    #[serde(default)]
-    pub has_prerequisite: bool,
+    /// `None` when the feat has no prerequisite.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub prerequisite: Option<String>,
     #[serde(default)]
     pub benefits: Vec<FeatBenefit>,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -45,7 +45,6 @@ pub struct FeatSummary {
     pub key: String,
     pub slug: String,
     pub name: String,
-    pub has_prerequisite: bool,
     pub prerequisite: Option<String>,
 }
 
@@ -59,7 +58,6 @@ impl Feat {
             key: self.key.clone(),
             slug: self.slug.clone(),
             name: self.name.clone(),
-            has_prerequisite: self.has_prerequisite,
             prerequisite: self.prerequisite.clone(),
         }
     }

@@ -65,28 +65,6 @@ pub fn rarity_from_str(raw: &str) -> Result<Rarity> {
     enum_from_str("rarity", &raw.to_lowercase().replace(' ', "_"))
 }
 
-pub fn alignment_from_key(key: &str) -> Result<AlignmentName> {
-    let normalized = match key {
-        "neutral" => "true_neutral".to_string(),
-        other => other.replace('-', "_"),
-    };
-    enum_from_str("alignment", &normalized)
-}
-
-/// The nine canonical alignment display strings, keyed by their
-/// lowercase form. All are two words, so no prefix shadows another.
-const CANONICAL_ALIGNMENTS: [(&str, &str); 9] = [
-    ("lawful good", "Lawful Good"),
-    ("neutral good", "Neutral Good"),
-    ("chaotic good", "Chaotic Good"),
-    ("lawful neutral", "Lawful Neutral"),
-    ("true neutral", "True Neutral"),
-    ("chaotic neutral", "Chaotic Neutral"),
-    ("lawful evil", "Lawful Evil"),
-    ("neutral evil", "Neutral Evil"),
-    ("chaotic evil", "Chaotic Evil"),
-];
-
 /// Normalizes free-text creature alignment onto the ten picker values:
 /// casing variants map directly, bare/"any" axis words take the neutral
 /// of that axis, either/or forms keep the first option, and anything
@@ -112,9 +90,28 @@ pub fn normalize_creature_alignment(raw: &str) -> String {
         .collect::<Vec<_>>()
         .join(" ");
 
-    if let Some((_, canonical)) = CANONICAL_ALIGNMENTS.iter().find(|(l, _)| *l == first) {
-        return (*canonical).to_string();
+    // Check canonical two-word forms first.
+    let two_words = cleaned
+        .split_whitespace()
+        .collect::<Vec<_>>();
+    if two_words.len() == 2 {
+        let key = &two_words.join(" ");
+        if let Some(canonical) = match key.as_str() {
+            "lawful good" => Some("Lawful Good"),
+            "neutral good" => Some("Neutral Good"),
+            "chaotic good" => Some("Chaotic Good"),
+            "lawful neutral" => Some("Lawful Neutral"),
+            "true neutral" => Some("True Neutral"),
+            "chaotic neutral" => Some("Chaotic Neutral"),
+            "lawful evil" => Some("Lawful Evil"),
+            "neutral evil" => Some("Neutral Evil"),
+            "chaotic evil" => Some("Chaotic Evil"),
+            _ => None,
+        } {
+            return canonical.to_string();
+        }
     }
+
     match first.as_str() {
         "neutral" => return "True Neutral".to_string(),
         "unaligned" => return "Unaligned".to_string(),
@@ -133,11 +130,19 @@ pub fn normalize_creature_alignment(raw: &str) -> String {
     }
     // Concatenated forms like "neutral evil (50%) lawful evil (50%)"
     // reduce to their leading alignment.
-    if let Some((_, canonical)) = CANONICAL_ALIGNMENTS
-        .iter()
-        .find(|(l, _)| first.starts_with(*l))
-    {
-        return (*canonical).to_string();
+    if let Some(canonical) = match first.as_str() {
+        "lawful good" => Some("Lawful Good"),
+        "neutral good" => Some("Neutral Good"),
+        "chaotic good" => Some("Chaotic Good"),
+        "lawful neutral" => Some("Lawful Neutral"),
+        "true neutral" => Some("True Neutral"),
+        "chaotic neutral" => Some("Chaotic Neutral"),
+        "lawful evil" => Some("Lawful Evil"),
+        "neutral evil" => Some("Neutral Evil"),
+        "chaotic evil" => Some("Chaotic Evil"),
+        _ => None,
+    } {
+        return canonical.to_string();
     }
     "Unaligned".to_string()
 }
@@ -145,7 +150,7 @@ pub fn normalize_creature_alignment(raw: &str) -> String {
 // ─── Prose parsing helpers (v1 sheet-math recovery) ──────────────────────
 
 /// Parses `"Choose two from Animal Handling, Athletics, and Survival"`.
-/// Falls back to `choose: 0` with the prose preserved in `description`.
+/// Falls back to `choose: 0` with an empty list.
 pub fn choice_from_prose(prose: &str) -> ChoiceFrom {
     let counts = [
         ("one", 1u32),
@@ -172,15 +177,10 @@ pub fn choice_from_prose(prose: &str) -> ChoiceFrom {
         })
         .unwrap_or_default();
     match choose {
-        Some(n) if !from.is_empty() => ChoiceFrom {
-            choose: n,
-            from,
-            description: Some(prose.to_string()),
-        },
+        Some(n) if !from.is_empty() => ChoiceFrom { choose: n, from },
         _ => ChoiceFrom {
             choose: 0,
             from: Vec::new(),
-            description: Some(prose.to_string()),
         },
     }
 }
@@ -205,12 +205,23 @@ fn none_if_none_str(raw: &str) -> Option<String> {
 }
 
 /// Standard proficiency bonus by CR when upstream omits it.
-fn proficiency_bonus_for_cr(cr: f64) -> i32 {
-    if cr < 5.0 {
-        2
-    } else {
-        2 + ((cr as i32 - 1) / 4)
-    }
+/// Open5e's `*_display` prose, kept as a note only when it says more than
+/// the typed list (e.g. "from nonmagical attacks"); plain restatements of
+/// the list are dropped.
+fn note_beyond_list(display: &Option<String>, list: &[v2::Stub]) -> Option<String> {
+    display
+        .as_ref()
+        .filter(|text| {
+            text.split([',', ';'])
+                .map(|item| item.trim().trim_start_matches("and ").trim())
+                .filter(|item| !item.is_empty())
+                .any(|item| {
+                    !list.iter().any(|s| {
+                        s.key.eq_ignore_ascii_case(item) || s.name.eq_ignore_ascii_case(item)
+                    })
+                })
+        })
+        .cloned()
 }
 
 /// Picks the edition-appropriate description: prefer SRD 5.2, then
@@ -265,6 +276,32 @@ impl Ctx {
 
 // ─── Record mappers ──────────────────────────────────────────────────────
 
+/// Folds Open5e's range prose into `range` + `range_unit`. Prose that the
+/// pair can't express (e.g. `"Self (60-foot radius)"`) stays in
+/// `range_text`.
+fn spell_range(
+    range: f64,
+    unit: Option<&str>,
+    text: Option<&str>,
+) -> (f64, Option<String>, Option<String>) {
+    let kind = text.map(str::trim).and_then(|t| match t {
+        "Self" => Some("self"),
+        "Touch" => Some("touch"),
+        "Sight" => Some("sight"),
+        "Unlimited" => Some("unlimited"),
+        "Special" => Some("special"),
+        _ => None,
+    });
+    if let Some(kind) = kind {
+        return (0.0, Some(kind.into()), None);
+    }
+    let unit = unit.map(|u| if u == "ft" { "feet" } else { u });
+    match unit {
+        Some(u @ ("feet" | "miles")) if range > 0.0 => (range, Some(u.into()), None),
+        _ => (range, unit.map(Into::into), text.map(Into::into)),
+    }
+}
+
 pub fn map_spell(ctx: &Ctx, rec: &v2::SpellRec) -> Result<Spell> {
     let school_uuid = ctx.schools.get(&rec.school.key).copied().ok_or_else(|| {
         anyhow!(
@@ -282,6 +319,11 @@ pub fn map_spell(ctx: &Ctx, rec: &v2::SpellRec) -> Result<Spell> {
                 .cloned()
         })
         .collect();
+    let (range, range_unit, range_text) = spell_range(
+        rec.range,
+        rec.range_unit.as_deref(),
+        rec.range_text.as_deref(),
+    );
     Ok(Spell {
         uuid: content_uuid("spell", &rec.key),
         content_module_uuid: ctx.module_uuid_for(&rec.document.key)?,
@@ -295,9 +337,9 @@ pub fn map_spell(ctx: &Ctx, rec: &v2::SpellRec) -> Result<Spell> {
         concentration: rec.concentration,
         casting_time: rec.casting_time.clone(),
         reaction_condition: rec.reaction_condition.clone(),
-        range: rec.range,
-        range_unit: rec.range_unit.clone(),
-        range_text: rec.range_text.clone(),
+        range,
+        range_unit,
+        range_text,
         target_type: rec.target_type.clone(),
         target_count: rec.target_count,
         shape_type: rec.shape_type.clone(),
@@ -357,22 +399,6 @@ fn named_modifiers(map: &serde_json::Map<String, Value>) -> Vec<NamedModifier> {
         .collect()
 }
 
-fn senses_summary(senses: &Senses) -> String {
-    let mut parts = Vec::new();
-    for (label, range) in [
-        ("blindsight", senses.blindsight),
-        ("darkvision", senses.darkvision),
-        ("tremorsense", senses.tremorsense),
-        ("truesight", senses.truesight),
-    ] {
-        if range > 0 {
-            parts.push(format!("{label} {range} ft."));
-        }
-    }
-    parts.push(format!("passive Perception {}", senses.passive_perception));
-    parts.join(", ")
-}
-
 pub fn map_creature(ctx: &Ctx, rec: &v2::CreatureRec) -> Result<Creature> {
     let kind = ctx
         .creature_types
@@ -394,15 +420,13 @@ pub fn map_creature(ctx: &Ctx, rec: &v2::CreatureRec) -> Result<Creature> {
     // damage_type (nearly all "thunder"); the prose desc is
     // authoritative there, so drop the typed field for that edition.
     let trust_attack_damage_types = rec.document.key != "srd-2014";
-    let mut senses = Senses {
+    let senses = Senses {
         passive_perception: rec.passive_perception.unwrap_or_default(),
         darkvision: rec.darkvision_range.unwrap_or_default(),
         blindsight: rec.blindsight_range.unwrap_or_default(),
         tremorsense: rec.tremorsense_range.unwrap_or_default(),
         truesight: rec.truesight_range.unwrap_or_default(),
-        summary: String::new(),
     };
-    senses.summary = senses_summary(&senses);
 
     let actions = rec
         .actions
@@ -473,9 +497,6 @@ pub fn map_creature(ctx: &Ctx, rec: &v2::CreatureRec) -> Result<Creature> {
         size,
         alignment: normalize_creature_alignment(&rec.alignment),
         challenge_rating: rec.challenge_rating as f32,
-        proficiency_bonus: rec
-            .proficiency_bonus
-            .unwrap_or_else(|| proficiency_bonus_for_cr(rec.challenge_rating)),
         experience_points: rec.experience_points.unwrap_or_default(),
         armor_class: rec.armor_class,
         armor_detail: rec.armor_detail.clone(),
@@ -491,22 +512,33 @@ pub fn map_creature(ctx: &Ctx, rec: &v2::CreatureRec) -> Result<Creature> {
             hover: rec.speed_all.hover,
         },
         ability_scores: ability_scores_from(&rec.ability_scores),
-        modifiers: ability_scores_from(&rec.modifiers),
         initiative_bonus: rec.initiative_bonus,
         saving_throws: named_modifiers(&rec.saving_throws),
         skill_bonuses: named_modifiers(&rec.skill_bonuses),
         damage_resistances: parse_damage_list(&res.damage_resistances),
-        damage_resistances_display: res.damage_resistances_display.clone(),
+        damage_resistances_note: note_beyond_list(
+            &res.damage_resistances_display,
+            &res.damage_resistances,
+        ),
         damage_vulnerabilities: parse_damage_list(&res.damage_vulnerabilities),
-        damage_vulnerabilities_display: res.damage_vulnerabilities_display.clone(),
+        damage_vulnerabilities_note: note_beyond_list(
+            &res.damage_vulnerabilities_display,
+            &res.damage_vulnerabilities,
+        ),
         damage_immunities: parse_damage_list(&res.damage_immunities),
-        damage_immunities_display: res.damage_immunities_display.clone(),
+        damage_immunities_note: note_beyond_list(
+            &res.damage_immunities_display,
+            &res.damage_immunities,
+        ),
         condition_immunities: res
             .condition_immunities
             .iter()
             .filter_map(|s| condition_from_str(&s.key).ok())
             .collect(),
-        condition_immunities_display: res.condition_immunities_display.clone(),
+        condition_immunities_note: note_beyond_list(
+            &res.condition_immunities_display,
+            &res.condition_immunities,
+        ),
         senses,
         languages: rec.languages.as_string.clone(),
         languages_list: rec
@@ -632,8 +664,6 @@ pub fn map_class(
         desc: rec.desc.clone(),
         subclass_of: parent_uuid,
         hit_dice: first_int(&rec.hit_dice).map(|n| n as u8),
-        hp_at_1st_level: none_if_none_str(&rec.hit_points.hit_points_at_1st_level),
-        hp_at_higher_levels: none_if_none_str(&rec.hit_points.hit_points_at_higher_levels),
         caster_type: rec.caster_type.clone(),
         prof_armor: v1_class.and_then(|c| none_if_none_str(&c.prof_armor)),
         prof_weapons: v1_class.and_then(|c| none_if_none_str(&c.prof_weapons)),
@@ -684,7 +714,6 @@ pub fn map_class(
             .features
             .iter()
             .map(|f| ClassFeature {
-                key: f.key.clone(),
                 name: f.name.clone(),
                 desc: f.desc.clone(),
                 feature_type: f.feature_type.clone(),
@@ -749,7 +778,6 @@ pub fn sheet_math_from_v1(ctx: &Ctx, race: &v1::V1Race) -> SpeciesSheetMath {
         .contains("darkvision")
         .then(|| Senses {
             darkvision: first_int(&race.vision).unwrap_or(60),
-            summary: race.vision.clone(),
             ..Senses::default()
         });
     SpeciesSheetMath {
@@ -782,7 +810,6 @@ pub fn sheet_math_from_v2_traits(traits: &[v2::TraitRec], asi_desc: &str) -> Spe
         .find(|t| t.name.eq_ignore_ascii_case("darkvision"))
         .map(|t| Senses {
             darkvision: first_int(&t.desc).unwrap_or(60),
-            summary: format!("darkvision {} ft.", first_int(&t.desc).unwrap_or(60)),
             ..Senses::default()
         });
     SpeciesSheetMath {
@@ -873,8 +900,10 @@ pub fn map_feat(ctx: &Ctx, rec: &v2::FeatRec) -> Result<Feat> {
         key: rec.key.clone(),
         desc: rec.desc.clone(),
         kind: rec.kind.clone(),
-        has_prerequisite: rec.has_prerequisite,
-        prerequisite: rec.prerequisite.clone(),
+        prerequisite: rec
+            .prerequisite
+            .clone()
+            .filter(|p| rec.has_prerequisite && !p.trim().is_empty()),
         benefits: rec
             .benefits
             .iter()
@@ -936,7 +965,6 @@ pub fn map_armor(ctx: &Ctx, rec: &v2::ArmorRec) -> Result<Armor> {
         ac_base: rec.ac_base,
         ac_add_dexmod: rec.ac_add_dexmod,
         ac_cap_dexmod: rec.ac_cap_dexmod,
-        ac_display: rec.ac_display.clone(),
         grants_stealth_disadvantage: rec.grants_stealth_disadvantage,
         strength_score_required: rec.strength_score_required,
         is_restricted: false,
@@ -995,7 +1023,7 @@ pub fn map_item(
 
 #[cfg(test)]
 mod tests {
-    use super::normalize_creature_alignment;
+    use super::{normalize_creature_alignment, spell_range};
 
     #[test]
     fn creature_alignments_normalize_onto_the_ten_picker_values() {
@@ -1046,6 +1074,51 @@ mod tests {
                 normalize_creature_alignment(raw),
                 expected,
                 "input {raw:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn spell_range_folds_prose_into_range_unit() {
+        let cases = [
+            ((0.0, Some("feet"), Some("Self")), (0.0, Some("self"), None)),
+            (
+                (0.0, Some("feet"), Some("Touch")),
+                (0.0, Some("touch"), None),
+            ),
+            (
+                (2020.0, Some("feet"), Some("Sight")),
+                (0.0, Some("sight"), None),
+            ),
+            (
+                (999999.0, Some("miles"), Some("Unlimited")),
+                (0.0, Some("unlimited"), None),
+            ),
+            (
+                (60.0, Some("ft"), Some("60 ft")),
+                (60.0, Some("feet"), None),
+            ),
+            (
+                (1.0, Some("miles"), Some("1 mile")),
+                (1.0, Some("miles"), None),
+            ),
+            (
+                (0.0, Some("feet"), Some("Self (60-foot radius)")),
+                (0.0, Some("feet"), Some("Self (60-foot radius)")),
+            ),
+        ];
+
+        for ((range, unit, text), (want_range, want_unit, want_text)) in cases {
+            let got = spell_range(range, unit, text);
+
+            assert_eq!(
+                got,
+                (
+                    want_range,
+                    want_unit.map(String::from),
+                    want_text.map(String::from)
+                ),
+                "input {text:?}"
             );
         }
     }

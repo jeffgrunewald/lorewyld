@@ -33,7 +33,6 @@ const _specs = [
   _TableSpec('documents', 'document'),
   _TableSpec('ability_scores', 'ability_score'),
   _TableSpec('skills', 'skill'),
-  _TableSpec('alignments', 'alignment'),
   _TableSpec('damage_types', 'damage_type'),
   _TableSpec('conditions', 'condition'),
   _TableSpec('languages', 'language'),
@@ -473,8 +472,6 @@ class ContentStore {
   Future<List<Map<String, dynamic>>> listSpecies() => _list('species');
 
   Future<List<Map<String, dynamic>>> listBackgrounds() => _list('background');
-
-  Future<List<Map<String, dynamic>>> listAlignments() => _list('alignment');
 
   Future<Map<String, dynamic>?> getByKey(String table, String key) async {
     final rows = await _db.query(

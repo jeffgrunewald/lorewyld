@@ -49,11 +49,15 @@ pub struct Spell {
     /// Trigger clause for reaction-cast spells.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reaction_condition: Option<String>,
-    /// Numeric range in `range_unit` units; 0 for self/touch.
+    /// Numeric range in `range_unit` units; 0 for the non-distance units.
     pub range: f64,
+    /// `"feet"` or `"miles"` for a distance; `"self"`, `"touch"`,
+    /// `"sight"`, `"unlimited"`, or `"special"` otherwise. Clients render
+    /// the range line (`"150 feet"`, `"1 mile"`, `"Self"`) from this pair.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub range_unit: Option<String>,
-    /// Human-readable rendering, e.g. `"150 feet"`, `"Self"`.
+    /// Prose range only for spells whose range `range` + `range_unit`
+    /// can't express; clients show it in place of the derived line.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub range_text: Option<String>,
     /// `"point"`, `"creature"`, `"object"`, `"area"`, …
@@ -97,6 +101,7 @@ pub struct Spell {
     /// Keys of classes that can cast the spell.
     #[serde(default)]
     pub classes: Vec<String>,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -205,6 +210,7 @@ pub struct SpellSchool {
     /// Stable external identifier (Open5e key for imported content).
     pub key: String,
     pub description: String,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,

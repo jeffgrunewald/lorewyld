@@ -15,8 +15,6 @@ pub struct FeatureLevel {
 /// A named class or subclass feature with its level progression.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ClassFeature {
-    /// Stable external identifier (Open5e key for imported content).
-    pub key: String,
     pub name: String,
     pub desc: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -47,13 +45,10 @@ pub struct Class {
     /// FK -> `classes.uuid` of the parent class; `None` for base classes.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub subclass_of: Option<EntityId>,
-    /// Die size: 6, 8, 10, or 12. `None` on subclass rows.
+    /// Die size: 6, 8, 10, or 12. `None` on subclass rows. Hit points at
+    /// 1st and higher levels derive from it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hit_dice: Option<u8>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub hp_at_1st_level: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub hp_at_higher_levels: Option<String>,
     /// `"FULL"`, `"HALF"`, `"NONE"`, … Informational only — sparsely
     /// populated upstream; never derive mechanics from it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -91,6 +86,7 @@ pub struct Class {
     pub primary_abilities: Vec<Vec<AbilityScore>>,
     #[serde(default)]
     pub features: Vec<ClassFeature>,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,

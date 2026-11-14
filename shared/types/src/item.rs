@@ -15,6 +15,7 @@ pub struct ItemCategory {
     pub slug: String,
     /// Stable external identifier (Open5e key for imported content).
     pub key: String,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -36,6 +37,7 @@ pub struct WeaponPropertyDef {
     #[serde(default, rename = "type", skip_serializing_if = "Option::is_none")]
     pub kind: Option<String>,
     pub description: String,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -78,6 +80,7 @@ pub struct Weapon {
     pub is_improvised: bool,
     #[serde(default)]
     pub properties: Vec<WeaponPropertyRef>,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -99,14 +102,15 @@ pub struct Armor {
     pub category: String,
     pub ac_base: i32,
     pub ac_add_dexmod: bool,
-    /// Maximum DEX modifier that applies; `None` for no cap.
+    /// Maximum DEX modifier that applies; `None` for no cap. Clients
+    /// render the AC line (e.g. `"14 + Dex modifier (max 2)"`, `"+2"` for
+    /// a shield) from `ac_base`, `ac_add_dexmod`, and this cap.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ac_cap_dexmod: Option<i32>,
-    /// Human-readable rendering, e.g. `"14 + Dex modifier (max 2)"`.
-    pub ac_display: String,
     pub grants_stealth_disadvantage: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub strength_score_required: Option<i32>,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -152,6 +156,7 @@ pub struct Item {
     pub attunement_detail: Option<String>,
     #[serde(default)]
     pub is_magic: bool,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
@@ -198,7 +203,10 @@ pub struct ArmorSummary {
     pub slug: String,
     pub name: String,
     pub category: String,
-    pub ac_display: String,
+    pub ac_base: i32,
+    pub ac_add_dexmod: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ac_cap_dexmod: Option<i32>,
 }
 
 impl Armor {
@@ -212,7 +220,9 @@ impl Armor {
             slug: self.slug.clone(),
             name: self.name.clone(),
             category: self.category.clone(),
-            ac_display: self.ac_display.clone(),
+            ac_base: self.ac_base,
+            ac_add_dexmod: self.ac_add_dexmod,
+            ac_cap_dexmod: self.ac_cap_dexmod,
         }
     }
 }

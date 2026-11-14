@@ -10,7 +10,7 @@
 use anyhow::{Context, Result, bail};
 use chrono::Utc;
 use lorewyld_types::{
-    AbilityScoreEntry, Alignment, Armor, Background, Class, Condition, ContentBundle,
+    AbilityScoreEntry, Armor, Background, Class, Condition, ContentBundle,
     ContentModule, Creature, CreatureType, DamageType, Document, Environment, Feat, Item,
     ItemCategory, Language, License, LicenseKind, MIN_SUPPORTED_SCHEMA_VERSION, ModuleOrigin,
     Publisher, SCHEMA_VERSION, SchemaVersion, Size, Skill, Species, Spell, SpellSchool, Weapon,
@@ -84,12 +84,6 @@ pub const CATEGORIES: &[CategorySpec] = &[
     },
     CategorySpec {
         table: "skill",
-        extras: &[],
-        summary_fields: &[],
-        include_data: true,
-    },
-    CategorySpec {
-        table: "alignment",
         extras: &[],
         summary_fields: &[],
         include_data: true,
@@ -184,7 +178,7 @@ pub const CATEGORIES: &[CategorySpec] = &[
     CategorySpec {
         table: "feat",
         extras: &[],
-        summary_fields: &["document_uuid", "has_prerequisite", "prerequisite"],
+        summary_fields: &["document_uuid", "prerequisite"],
         include_data: false,
     },
     CategorySpec {
@@ -202,7 +196,7 @@ pub const CATEGORIES: &[CategorySpec] = &[
     CategorySpec {
         table: "armor",
         extras: &[("category", "/category")],
-        summary_fields: &["document_uuid", "ac_display"],
+        summary_fields: &["document_uuid", "ac_base", "ac_add_dexmod", "ac_cap_dexmod"],
         include_data: false,
     },
     CategorySpec {
@@ -527,7 +521,6 @@ async fn insert_bundle_records(
     n += insert_records(tx, allowed, "document", &[], &bundle.documents).await?;
     n += insert_records(tx, allowed, "ability_score", &[], &bundle.ability_scores).await?;
     n += insert_records(tx, allowed, "skill", &[], &bundle.skills).await?;
-    n += insert_records(tx, allowed, "alignment", &[], &bundle.alignments).await?;
     n += insert_records(tx, allowed, "damage_type", &[], &bundle.damage_types).await?;
     n += insert_records(tx, allowed, "condition", &[], &bundle.conditions).await?;
     n += insert_records(tx, allowed, "language", &[], &bundle.languages).await?;
@@ -1103,7 +1096,6 @@ pub async fn export_module(db: &SqlitePool, module: ContentModule) -> Result<Con
         documents: load_module_table::<Document>(db, "document", &u).await?,
         ability_scores: load_module_table::<AbilityScoreEntry>(db, "ability_score", &u).await?,
         skills: load_module_table::<Skill>(db, "skill", &u).await?,
-        alignments: load_module_table::<Alignment>(db, "alignment", &u).await?,
         damage_types: load_module_table::<DamageType>(db, "damage_type", &u).await?,
         conditions: load_module_table::<Condition>(db, "condition", &u).await?,
         languages: load_module_table::<Language>(db, "language", &u).await?,
@@ -1321,7 +1313,8 @@ mod compendium_contract {
                 "material",
                 "material_specified",
                 "casting_time",
-                "range_text",
+                "range",
+                "range_unit",
                 "duration",
                 "description",
                 "higher_level",
@@ -1399,7 +1392,6 @@ mod compendium_contract {
                 "key",
                 "slug",
                 "name",
-                "has_prerequisite",
                 "prerequisite",
                 "benefits",
                 "desc",
@@ -1461,7 +1453,8 @@ mod compendium_contract {
                 "slug",
                 "name",
                 "category",
-                "ac_display",
+                "ac_base",
+                "ac_add_dexmod",
                 "grants_stealth_disadvantage",
                 "document_uuid",
             ],

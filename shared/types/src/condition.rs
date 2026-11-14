@@ -14,6 +14,7 @@ pub struct Condition {
     /// Description matching the module's game edition (Open5e v2 ships
     /// multi-edition descriptions; the generator selects one).
     pub desc: String,
+    #[serde(default, skip_serializing_if = "crate::common::is_false")]
     pub is_restricted: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
