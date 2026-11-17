@@ -400142,7 +400142,7 @@ spells:
   level: 2
   material:
   - item: gold dust
-    cost: 25 gp
+    cost: 25
     consumed: true
   range: 0
   range_unit: touch
@@ -400237,7 +400237,7 @@ spells:
   level: 7
   material:
   - item: miniature sword
-    cost: 250 GP
+    cost: 250
   range: 60
   school: "9e92d8db-7de8-5268-ab02-3c0906eb475b"
   slug: arcane-sword
@@ -400326,10 +400326,10 @@ spells:
   level: 9
   material:
   - item: jacinth per target
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   - item: ornately carved bar of silver per target
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 0
   range_unit: touch
@@ -400368,7 +400368,7 @@ spells:
   level: 2
   material:
   - item: specially marked sticks, bones, or similar tokens
-    cost: 25 gp
+    cost: 25
   range: 0
   range_unit: self
   school: "a385049d-df1b-5b2b-90ab-f6962f33d9cf"
@@ -400398,7 +400398,7 @@ spells:
   level: 5
   material:
   - item: agate
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 0
   range_unit: touch
@@ -401104,7 +401104,7 @@ spells:
   level: 1
   material:
   - item: incense
-    cost: 25 gp
+    cost: 25
     consumed: true
   range: 30
   ritual: true
@@ -401318,7 +401318,7 @@ spells:
   level: 6
   material:
   - item: powder of a crushed black pearl
-    cost: 500 gp
+    cost: 500
   range: 120
   school: "f84a4253-0c6e-55d3-8281-222dd7d9843b"
   slug: circle-of-death
@@ -401414,7 +401414,7 @@ spells:
   level: 3
   material:
   - item: focus
-    cost: 100 gp
+    cost: 100
   - item: jeweled horn for hearing or glass eye for seeing
   range: 5280
   school: "a385049d-df1b-5b2b-90ab-f6962f33d9cf"
@@ -401445,11 +401445,11 @@ spells:
   level: 8
   material:
   - item: diamond
-    cost: 1000 gp
+    cost: 1000
   - item: 1 cubic inch of flesh from the target
     consumed: true
   - item: vessel which can be sealed and large enough to hold the target
-    cost: 2000 gp
+    cost: 2000
   range: 0
   range_unit: touch
   school: "f84a4253-0c6e-55d3-8281-222dd7d9843b"
@@ -402048,7 +402048,7 @@ spells:
   level: 6
   material:
   - item: statuette of yourself carved from ivory and decorated with gems
-    cost: 1500 gp
+    cost: 1500
   range: 0
   range_unit: self
   school: "9e92d8db-7de8-5268-ab02-3c0906eb475b"
@@ -402075,7 +402075,7 @@ spells:
   level: 2
   material:
   - item: ruby dust
-    cost: 50 gp
+    cost: 50
     consumed: true
   range: 0
   range_unit: touch
@@ -402293,7 +402293,7 @@ spells:
   - item: clay pot filled with grave dirt per corpse
   - item: clay pot filled with brackish water per corpse
   - item: black onyx stone per corpse
-    cost: 150 gp
+    cost: 150
   range: 30
   school: "f84a4253-0c6e-55d3-8281-222dd7d9843b"
   slug: create-undead
@@ -403033,7 +403033,7 @@ spells:
   level: 4
   material:
   - item: incense and a sacrificial offering appropriate to your religion combined
-    cost: 25 gp
+    cost: 25
     consumed: true
   range: 0
   range_unit: self
@@ -403932,7 +403932,7 @@ spells:
   material:
   - item: charcoal, incense, and herbs that must be consumed by fire in a brass brazier
     consumed: true
-    cost: 10 gp
+    cost: 10
   range: 30
   ritual: true
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
@@ -403993,7 +403993,7 @@ spells:
   level: 6
   material:
   - item: set of divinatory tools (bones, ivory sticks, cards, teeth, or carved runes)
-    cost: 100 gp
+    cost: 100
   - item: object from the location you wish to find
   range: 0
   range_unit: special
@@ -404527,7 +404527,7 @@ spells:
   - item: sprinkling of holy water
   - item: rare incense
   - item: powdered ruby
-    cost: 1000 gp
+    cost: 1000
   range: 0
   range_unit: touch
   ritual: true
@@ -404626,7 +404626,7 @@ spells:
   level: 7
   material:
   - item: ruby dust
-    cost: 1500 gp
+    cost: 1500
   range: 120
   saving_throw_ability: dexterity
   school: "9e92d8db-7de8-5268-ab02-3c0906eb475b"
@@ -404682,7 +404682,7 @@ spells:
   level: 9
   material:
   - item: emerald
-    cost: 10000 gp
+    cost: 10000
   range: 120
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
   slug: forest-army
@@ -404837,7 +404837,7 @@ spells:
   level: 9
   material:
   - item: diamond
-    cost: 5000 gp
+    cost: 5000
   range: 60
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
   slug: gate
@@ -405005,7 +405005,7 @@ spells:
   level: 6
   material:
   - item: glass or crystal bead that shatters when the spell ends
-    cost: true
+    consumed: true
   range: 0
   range_unit: self
   school: "d0ac1fb8-54cf-5b85-a961-0988dc8bd150"
@@ -405048,7 +405048,7 @@ spells:
   - item: incense
     consumed: true
   - item: powdered diamond
-    cost: 200 gp
+    cost: 200
     consumed: true
   range: 0
   range_unit: touch
@@ -405195,7 +405195,7 @@ spells:
   level: 5
   material:
   - item: diamond dust
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 0
   range_unit: touch
@@ -405275,7 +405275,7 @@ spells:
   - item: knotted string
   - item: small amount of umber hulk blood
   - item: small silver rod
-    cost: 10 gp
+    cost: 10
   range: 0
   range_unit: touch
   school: "d0ac1fb8-54cf-5b85-a961-0988dc8bd150"
@@ -405398,7 +405398,7 @@ spells:
   level: 5
   material:
   - item: herbs, oils, and incense
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 0
   range_unit: touch
@@ -405557,7 +405557,7 @@ spells:
   level: 8
   material:
   - item: replica iron heart
-    cost: 1000 gp
+    cost: 1000
   range: 0
   range_unit: self
   saving_throw_ability: wisdom
@@ -405633,7 +405633,7 @@ spells:
   level: 6
   material:
   - item: gem-encrusted bowl or chalice
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   name: Heroes' Feast
   range: 30
@@ -405795,7 +405795,7 @@ spells:
   level: 8
   material:
   - item: tiny reliquary containing a sacred relic (scrap of cloth from a saint's robe or piece of parchment from a religious text)
-    cost: 1000 gp
+    cost: 1000
   range: 0
   range_unit: self
   saving_throw_ability: constitution
@@ -405889,7 +405889,7 @@ spells:
   level: 1
   material:
   - item: pearl
-    cost: 100 gp
+    cost: 100
   - item: owl feather
   range: 0
   range_unit: touch
@@ -405923,7 +405923,7 @@ spells:
   level: 1
   material:
   - item: lead-based ink
-    cost: 10 gp
+    cost: 10
     consumed: true
   range: 0
   range_unit: touch
@@ -405966,7 +405966,7 @@ spells:
   material:
   - item: vellum depiction or carved statuette in the likeness of the target
   - item: special component that varies according to the version of the spell you choose, worth 500 gp per Hit Die of the target
-    cost: 500 gp
+    cost: 500
   range: 30
   school: "d0ac1fb8-54cf-5b85-a961-0988dc8bd150"
   slug: imprisonment
@@ -406150,7 +406150,7 @@ spells:
   level: 6
   material:
   - item: sapphire
-    cost: 1000 gp
+    cost: 1000
   range: 0
   range_unit: touch
   ritual: true
@@ -406349,7 +406349,7 @@ spells:
   level: 5
   material:
   - item: incense
-    cost: 250 gp
+    cost: 250
     consumed: true
   - item: 4 blank, equisitely bound books worth 50 gp each
     cost: 200
@@ -406749,7 +406749,7 @@ spells:
   level: 3
   material:
   - item: holy water or powdered silver and iron
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 30
   saving_throw_ability: charisma
@@ -406791,7 +406791,7 @@ spells:
   level: 6
   material:
   - item: gem, crystal, reliquary, or some other ornamental container
-    cost: 500 gp
+    cost: 500
   range: 120
   saving_throw_ability: charisma
   school: "f84a4253-0c6e-55d3-8281-222dd7d9843b"
@@ -406869,7 +406869,7 @@ spells:
   - item: small bit of honeycomb
     consumed: true
   - item: jade dust
-    cost: 10 gp
+    cost: 10
     consumed: true
   range: 30
   ritual: true
@@ -406931,11 +406931,11 @@ spells:
   level: 7
   material:
   - item: miniature portal carved from ivory
-    cost: 5 gp
+    cost: 5
   - item: small piece of polished marble
-    cost: 5 gp
+    cost: 5
   - item: tiny silver spoon
-    cost: 5 gp
+    cost: 5
   range: 300
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
   shape_size: 10
@@ -407626,7 +407626,7 @@ spells:
   level: 3
   material:
   - item: pinch of diamond dust sprinkled over the target
-    cost: 25 gp
+    cost: 25
     consumed: true
   range: 0
   range_unit: touch
@@ -407874,7 +407874,7 @@ spells:
   level: 5
   material:
   - item: jewel
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 60
   school: "d0ac1fb8-54cf-5b85-a961-0988dc8bd150"
@@ -407906,7 +407906,7 @@ spells:
   level: 7
   material:
   - item: forked, metal rod attuned to a particular plane of existence
-    cost: 250 gp
+    cost: 250
   range: 0
   range_unit: touch
   saving_throw_ability: charisma
@@ -408362,7 +408362,7 @@ spells:
   material:
   - item: bit of fleece
   - item: jade dust
-    cost: 25 gp
+    cost: 25
   range: 120
   school: "39a360ae-1483-5f43-bb87-3a41e681171a"
   slug: programmed-illusion
@@ -408393,7 +408393,7 @@ spells:
   level: 7
   material:
   - item: small replica of you made from materials worth 5 gp
-    cost: 5 gp
+    cost: 5
   range: 0
   range_unit: self
   school: "39a360ae-1483-5f43-bb87-3a41e681171a"
@@ -408539,7 +408539,7 @@ spells:
   level: 4
   material:
   - item: bauble, curio, or toy
-    cost: 20 gp
+    cost: 20
     consumed: true
   range: 0
   range_unit: self
@@ -408573,7 +408573,7 @@ spells:
   level: 5
   material:
   - item: diamond
-    cost: 500 gp
+    cost: 500
     consumed: true
   range: 0
   range_unit: touch
@@ -408768,7 +408768,7 @@ spells:
   level: 5
   material:
   - item: rare oils and unguents
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 0
   range_unit: touch
@@ -408894,7 +408894,7 @@ spells:
   level: 7
   material:
   - item: diamond
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 0
   range_unit: touch
@@ -408954,7 +408954,7 @@ spells:
   level: 3
   material:
   - item: diamonds
-    cost: 300 gp
+    cost: 300
     consumed: true
   range: 0
   range_unit: touch
@@ -409135,7 +409135,7 @@ spells:
   level: 5
   material:
   - item: focus (such as a crystal ball, silver mirror, or font filled with holy water)
-    cost: 1000 gp
+    cost: 1000
   range: 0
   range_unit: self
   school: "a385049d-df1b-5b2b-90ab-f6962f33d9cf"
@@ -409195,9 +409195,9 @@ spells:
   level: 4
   material:
   - item: exquisite chest, 3 feet by 2 feet by 2 feet, constructed from rare materials
-    cost: 5000 gp
+    cost: 5000
   - item: tiny replica of the chest made from the same materials
-    cost: 50 gp
+    cost: 50
   range: 0
   range_unit: touch
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
@@ -409361,7 +409361,7 @@ spells:
   level: 7
   material:
   - item: powder of diamond, ruby, emerald, and sapphire dust
-    cost: 5000 gp
+    cost: 5000
     consumed: true
   range: 0
   range_unit: touch
@@ -409396,7 +409396,7 @@ spells:
   level: 9
   material:
   - item: jade circlet which you must place on your head before you cast the spell
-    cost: 1500 gp
+    cost: 1500
   range: 0
   range_unit: self
   saving_throw_ability: wisdom
@@ -409705,7 +409705,7 @@ spells:
   - item: some hair, fingernail clippings, or other piece of that creature's body placed inside the snow or ice
     consumed: true
   - item: powdered ruby sprinkled over the duplicate
-    cost: 1500 gp
+    cost: 1500
     consumed: true
   range: 0
   range_unit: touch
@@ -410219,7 +410219,7 @@ spells:
   level: 4
   material:
   - item: diamond dust
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 0
   range_unit: touch
@@ -410473,7 +410473,7 @@ spells:
   - item: phosphorus
     consumed: true
   - item: powdered diamond and opal
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 0
   range_unit: touch
@@ -410676,7 +410676,7 @@ spells:
   level: 5
   material:
   - item: rare chalks and inks infused with precious gems
-    cost: 50 gp
+    cost: 50
     consumed: true
   range: 0
   range_unit: touch
@@ -410975,7 +410975,7 @@ spells:
   material:
   - item: sprinkle of holy water
   - item: diamonds
-    cost: 25000 gp
+    cost: 25000
     consumed: true
   range: 0
   range_unit: touch
@@ -411006,7 +411006,7 @@ spells:
   level: 6
   material:
   - item: ointment for the eyes made from mushroom powder, saffron and fat
-    cost: 25 gp
+    cost: 25
     consumed: true
   range: 0
   range_unit: touch
@@ -411471,7 +411471,7 @@ spells:
   level: 2
   material:
   - item: pair of platinum rings worth 50 gp each which you and the target must wear for the duration
-    cost: 100 gp
+    cost: 100
   range: 0
   range_unit: touch
   school: "d0ac1fb8-54cf-5b85-a961-0988dc8bd150"
@@ -412031,7 +412031,7 @@ spells:
   material:
   - item: vial of acid
   - item: polished silver mirror
-    cost: 125 gp
+    cost: 125
   range: 60
   saving_throw_ability: intelligence
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
@@ -412112,7 +412112,7 @@ spells:
   level: 9
   material:
   - item: statuette carved in the likeness of the victim
-    cost: 1250 gp
+    cost: 1250
   range: 5280
   ritual: true
   saving_throw_ability: wisdom
@@ -412455,7 +412455,7 @@ spells:
   level: 5
   material:
   - item: burning candles of planar origin
-    cost: 500 gp
+    cost: 500
   range: 10
   school: "f84a4253-0c6e-55d3-8281-222dd7d9843b"
   slug: ancient-shade
@@ -412511,7 +412511,7 @@ spells:
   material:
   - item: piece of rotting flesh
   - item: onyx gemstone
-    cost: 100 gp
+    cost: 100
   range: 0
   range_unit: touch
   school: "f84a4253-0c6e-55d3-8281-222dd7d9843b"
@@ -412950,7 +412950,7 @@ spells:
   material:
   - item: spool of fine copper wire
   - item: gem for each target
-    cost: 100 gp
+    cost: 100
   name: Avronin's Astral Assembly
   range: 0
   range_unit: unlimited
@@ -412987,7 +412987,7 @@ spells:
   level: 8
   material:
   - item: ruby
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 0
   range_unit: touch
@@ -413521,7 +413521,7 @@ spells:
   level: 5
   material:
   - item: small golden wheel
-    cost: 250 gp
+    cost: 250
   range: 30
   saving_throw_ability: strength
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
@@ -414099,7 +414099,7 @@ spells:
   level: 8
   material:
   - item: silver acorn
-    cost: 500 gp
+    cost: 500
     consumed: true
   range: 5280
   ritual: true
@@ -414425,7 +414425,7 @@ spells:
   material:
   - item: flask of alchemist's fire
   - item: brimstone
-    cost: 5 gp
+    cost: 5
   range: 0
   range_unit: touch
   saving_throw_ability: dexterity
@@ -414591,7 +414591,7 @@ spells:
   level: 3
   material:
   - item: amethyst
-    cost: 250 gp
+    cost: 250
     consumed: true
   range: 0
   range_unit: touch
@@ -414677,7 +414677,7 @@ spells:
   level: 6
   material:
   - item: small platinum lever and fulcrum
-    cost: 400 gp
+    cost: 400
   range: 400
   school: "93e38caa-1fd8-5b1d-9308-40e8fb02fa09"
   slug: catapult
@@ -415425,7 +415425,7 @@ spells:
   level: 3
   material:
   - item: the embalmed body of a millipede with its right legs removed
-    cost: 50 gp
+    cost: 50
   range: 60
   saving_throw_ability: charisma
   school: "9569b5a6-8fde-5ef2-9ebb-07e42cad79a7"
@@ -415468,7 +415468,7 @@ spells:
   level: 3
   material:
   - item: sprinkling of silver dust
-    cost: 20 gp
+    cost: 20
   range: 30
   saving_throw_ability: charisma
   school: "a385049d-df1b-5b2b-90ab-f6962f33d9cf"
@@ -415613,7 +415613,7 @@ spells:
   material:
   - item: handful of bone dust
   - item: crystal prism
-    cost: 100 gp
+    cost: 100
   - item: platinum coin
   range: 60
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
@@ -416249,7 +416249,7 @@ spells:
   level: 5
   material:
   - item: diamond dust
-    cost: 250 gp
+    cost: 250
     consumed: true
   range: 0
   range_unit: touch
@@ -416288,7 +416288,7 @@ spells:
   level: 4
   material:
   - item: any object
-    cost: 75 gp
+    cost: 75
   range: 0
   range_unit: touch
   saving_throw_ability: charisma
@@ -416868,7 +416868,7 @@ spells:
   level: 3
   material:
   - item: bloodstone
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 0
   range_unit: touch
@@ -416962,7 +416962,7 @@ spells:
   level: 8
   material:
   - item: obsidian acorn
-    cost: 500 gp
+    cost: 500
     consumed: true
   range: 0
   range_unit: self
@@ -417945,7 +417945,7 @@ spells:
   level: 6
   material:
   - item: diamond dust
-    cost: 500 gp
+    cost: 500
     consumed: true
   range: 0
   range_unit: touch
@@ -417986,7 +417986,7 @@ spells:
   level: 6
   material:
   - item: drop of blood smeared on a silver rod
-    cost: 100 gp
+    cost: 100
   range: 150
   ritual: true
   school: "39a360ae-1483-5f43-bb87-3a41e681171a"
@@ -418050,7 +418050,7 @@ spells:
   level: 4
   material:
   - item: ring
-    cost: 200 gp
+    cost: 200
     consumed: true
   range: 0
   range_unit: touch
@@ -419217,7 +419217,7 @@ spells:
   level: 2
   material:
   - item: handful of gears and sprockets
-    cost: 5 gp
+    cost: 5
   range: 0
   range_unit: self
   saving_throw_ability: dexterity
@@ -419340,7 +419340,7 @@ spells:
   level: 7
   material:
   - item: crystalline statue of a polar bear
-    cost: 25 gp
+    cost: 25
   range: 100
   saving_throw_ability: constitution
   school: "9e92d8db-7de8-5268-ab02-3c0906eb475b"
@@ -419511,7 +419511,7 @@ spells:
   level: 2
   material:
   - item: powdered diamond
-    cost: 50 gp
+    cost: 50
     consumed: true
   range: 0
   range_unit: touch
@@ -419724,7 +419724,7 @@ spells:
   level: 9
   material:
   - item: incense and special inks
-    cost: 500 gp
+    cost: 500
     consumed: true
   range: 0
   range_unit: touch
@@ -419824,7 +419824,7 @@ spells:
   level: 1
   material:
   - item: signet ring
-    cost: 25 gp
+    cost: 25
   range: 0
   range_unit: touch
   ritual: true
@@ -420215,7 +420215,7 @@ spells:
   level: 6
   material:
   - item: small golden crown
-    cost: 50 gp
+    cost: 50
   range: 0
   range_unit: self
   school: "9569b5a6-8fde-5ef2-9ebb-07e42cad79a7"
@@ -420303,7 +420303,7 @@ spells:
   level: 3
   material:
   - item: warrior's amulet
-    cost: 5 gp
+    cost: 5
   name: Hero's Steel
   range: 0
   range_unit: touch
@@ -421001,7 +421001,7 @@ spells:
   level: 5
   material:
   - item: statuette of a keep
-    cost: 250 gp
+    cost: 250
     consumed: true
   range: 60
   ritual: true
@@ -421462,7 +421462,7 @@ spells:
   level: 2
   material:
   - item: treasure
-    cost: 500 gp
+    cost: 500
   range: 120
   ritual: true
   school: "a385049d-df1b-5b2b-90ab-f6962f33d9cf"
@@ -421570,7 +421570,7 @@ spells:
   level: 7
   material:
   - item: silver scroll describing the spell's target
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 60
   saving_throw_ability: constitution
@@ -421739,7 +421739,7 @@ spells:
   level: 8
   material:
   - item: ruby
-    cost: 500 gp
+    cost: 500
     consumed: true
   range: 30
   school: "f84a4253-0c6e-55d3-8281-222dd7d9843b"
@@ -422075,7 +422075,7 @@ spells:
   level: 9
   material:
   - item: 11 gilded human skulls (150 gp each)
-    cost: 1650 gp
+    cost: 1650
     consumed: true
   name: Mammon's Due
   range: 500
@@ -422254,7 +422254,7 @@ spells:
   material:
   - item: dead toad
   - item: dram of arsenic
-    cost: 10 gp
+    cost: 10
   range: 0
   range_unit: self
   saving_throw_ability: dexterity
@@ -422435,7 +422435,7 @@ spells:
   level: 4
   material:
   - item: powdered silver
-    cost: 250 gp
+    cost: 250
   range: 0
   range_unit: self
   saving_throw_ability: wisdom
@@ -422694,7 +422694,7 @@ spells:
   level: 4
   material:
   - item: cloth doll filled with herbs and diamond dust
-    cost: 100 gp
+    cost: 100
   range: 0
   range_unit: touch
   ritual: true
@@ -422852,7 +422852,7 @@ spells:
   level: 1
   material:
   - item: small pendulum or metronome made of brass and rosewood
-    cost: 10 gp
+    cost: 10
   range: 0
   range_unit: touch
   saving_throw_ability: wisdom
@@ -423008,7 +423008,7 @@ spells:
   level: 2
   material:
   - item: emerald
-    cost: 100 gp
+    cost: 100
   range: 60
   saving_throw_ability: wisdom
   school: "9569b5a6-8fde-5ef2-9ebb-07e42cad79a7"
@@ -423132,7 +423132,8 @@ spells:
   level: 1
   material:
   - item: small bar of silver
-    cost: 15 sp
+    cost: 15
+    currency: sp
     consumed: true
   range: 0
   range_unit: touch
@@ -423364,7 +423365,7 @@ spells:
   material:
   - item: nonmagical cloak
   - item: dram of quicksilver
-    cost: 10 gp
+    cost: 10
   range: 0
   range_unit: self
   school: "93e38caa-1fd8-5b1d-9308-40e8fb02fa09"
@@ -423658,7 +423659,7 @@ spells:
   level: 2
   material:
   - item: emeralds
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 0
   range_unit: touch
@@ -423741,7 +423742,7 @@ spells:
   level: 7
   material:
   - item: iron ring
-    cost: 200 gp
+    cost: 200
     consumed: true
   range: 0
   range_unit: self
@@ -423921,7 +423922,8 @@ spells:
   level: 3
   material:
   - item: pinch of salt
-    cost: 1 sp
+    cost: 1
+    currency: sp
     consumed: true
   range: 0
   range_unit: self
@@ -423947,7 +423949,7 @@ spells:
   level: 4
   material:
   - item: boat or ship
-    cost: 10000 gp
+    cost: 10000
   range: 30
   ritual: true
   school: "93e38caa-1fd8-5b1d-9308-40e8fb02fa09"
@@ -424193,7 +424195,7 @@ spells:
   level: 7
   material:
   - item: incense and special inks
-    cost: 250 gp
+    cost: 250
     consumed: true
   range: 0
   range_unit: touch
@@ -424889,7 +424891,7 @@ spells:
   material:
   - item: platinum dagger
   - item: powdered black pearl
-    cost: 500 gp
+    cost: 500
     consumed: true
   range: 0
   range_unit: self
@@ -424942,7 +424944,7 @@ spells:
   material:
   - item: finely crafted hollow glass sphere
   - item: incense
-    cost: 50 gp
+    cost: 50
     consumed: true
   name: Sir Mittinz's Move Curse
   range: 20
@@ -425039,7 +425041,7 @@ spells:
   level: 2
   material:
   - item: ashes from a wooden statue of you, made into ink and used to draw your portrait
-    cost: 50 gp
+    cost: 50
   range: 0
   range_unit: self
   school: "93e38caa-1fd8-5b1d-9308-40e8fb02fa09"
@@ -425478,7 +425480,7 @@ spells:
   level: 7
   material:
   - item: sprinkle of gold dust
-    cost: 400 gp
+    cost: 400
   range: 100
   reaction_condition: which you take when an enemy starts its turn
   saving_throw_ability: charisma
@@ -425852,7 +425854,7 @@ spells:
   level: 7
   material:
   - item: stick of incense
-    cost: 20 gp
+    cost: 20
   range: 0
   range_unit: touch
   saving_throw_ability: wisdom
@@ -425984,7 +425986,7 @@ spells:
   level: 3
   material:
   - item: set of mithral darts
-    cost: 25 gp
+    cost: 25
   range: 0
   range_unit: self
   saving_throw_ability: dexterity
@@ -426310,7 +426312,7 @@ spells:
   level: 8
   material:
   - item: heart of a chaotic creature of challenge rating 5 or higher
-    cost: 500 gp
+    cost: 500
   range: 60
   saving_throw_ability: intelligence
   school: "9569b5a6-8fde-5ef2-9ebb-07e42cad79a7"
@@ -426431,7 +426433,7 @@ spells:
   level: 1
   material:
   - item: ever-wound spring
-    cost: 50 gp
+    cost: 50
   range: 0
   range_unit: touch
   school: "93e38caa-1fd8-5b1d-9308-40e8fb02fa09"
@@ -427142,7 +427144,7 @@ spells:
   level: 9
   material:
   - item: black opal carved with a Void glyph
-    cost: 500 gp
+    cost: 500
   range: 300
   saving_throw_ability: strength
   school: "9e92d8db-7de8-5268-ab02-3c0906eb475b"
@@ -427286,7 +427288,7 @@ spells:
   level: 1
   material:
   - item: topaz
-    cost: 10 gp
+    cost: 10
   range: 0
   range_unit: self
   school: "93e38caa-1fd8-5b1d-9308-40e8fb02fa09"
@@ -427923,7 +427925,7 @@ spells:
   level: 4
   material:
   - item: pair of small gloves fitted with a conduit
-    cost: 100 gp
+    cost: 100
   range: 0
   range_unit: touch
   school: "93e38caa-1fd8-5b1d-9308-40e8fb02fa09"
@@ -428022,7 +428024,7 @@ spells:
   level: 1
   material:
   - item: mithral dust
-    cost: 5 gp
+    cost: 5
   range: 0
   range_unit: touch
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
@@ -428373,7 +428375,7 @@ spells:
   level: 1
   material:
   - item: small handful of gears and sprockets
-    cost: 5 gp
+    cost: 5
   range: 60
   saving_throw_ability: dexterity
   school: "d0ac1fb8-54cf-5b85-a961-0988dc8bd150"
@@ -428552,7 +428554,7 @@ spells:
   level: 7
   material:
   - item: complete mechanical body inscribed with demonic runes and containing a ready soul gem
-    cost: 10000 gp
+    cost: 10000
   range: 0
   range_unit: touch
   ritual: true
@@ -428614,7 +428616,7 @@ spells:
   level: 5
   material:
   - item: specially designed gear worth 100 gp per spell level
-    cost: 100 gp
+    cost: 100
   range: 0
   range_unit: touch
   ritual: true
@@ -429096,7 +429098,7 @@ spells:
   material:
   - item :tiny hammer
   - item: adamantine spike
-    cost: 100 gp
+    cost: 100
   range: 60
   saving_throw_ability: wisdom
   school: "93e38caa-1fd8-5b1d-9308-40e8fb02fa09"
@@ -429150,7 +429152,7 @@ spells:
   level: 8
   material:
   - item: music box attuned to a particular plane of existence
-    cost: 250 gp
+    cost: 250
   range: 120
   saving_throw_ability: charisma
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
@@ -429605,7 +429607,7 @@ spells:
   level: 2
   material:
   - item: ornately carved silver key
-    cost: 50 gp
+    cost: 50
   range: 60
   school: "93e38caa-1fd8-5b1d-9308-40e8fb02fa09"
   slug: winding-key
@@ -429959,7 +429961,7 @@ spells:
   - item: mockingbird feather quills
   - item: powdered gold and silver
   - item: rare inks
-    cost: 25000 gp
+    cost: 25000
   range: 1000
   ritual: true
   saving_throw_ability: wisdom
@@ -430090,7 +430092,7 @@ spells:
   - item: pure water
     consumed: true
   - item: silver nugget
-    cost: 350 gp
+    cost: 350
     consumed: true
   name: Moon's Respite
   range: 0
@@ -430142,7 +430144,7 @@ spells:
   level: 9
   material:
   - item: platinum ankh
-    cost: 1000 gp
+    cost: 1000
   range: 60
   school: "93e38caa-1fd8-5b1d-9308-40e8fb02fa09"
   slug: open-red-portal
@@ -430265,7 +430267,7 @@ spells:
   level: 6
   material:
   - item: gold key
-    cost: 250 gp
+    cost: 250
   range: 60
   school: "d0ac1fb8-54cf-5b85-a961-0988dc8bd150"
   slug: seal-red-portal
@@ -430290,7 +430292,7 @@ spells:
   material:
   - item: pint of blood
   - item: black sapphire
-    cost: 2500 gp
+    cost: 2500
   range: 0
   range_unit: self
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
@@ -430316,7 +430318,7 @@ spells:
   level: 6
   material:
   - item: onyx gem
-    cost: 1000 gp
+    cost: 1000
   - item: corpse of creature to be duplicated
     consumed: true
   range: 0
@@ -430442,7 +430444,7 @@ spells:
   level: 9
   material:
   - item: onyx
-    cost: 2500 gp
+    cost: 2500
   - item: vial of unholy water
   - item: gem-studded obsidian warhammer
   name: The Black God's Blessing
@@ -430863,7 +430865,7 @@ spells:
   level: 7
   material:
   - item: miniature platinum sword with a grip and pommel of copper and zinc
-    cost: 250 gp
+    cost: 250
   name: Arcanist's Sword
   range: 60
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
@@ -431481,7 +431483,7 @@ spells:
   level: 3
   material:
   - item: mixture of salt and silver powder
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 15
   saving_throw_ability: charisma
@@ -431651,7 +431653,7 @@ spells:
   level: 7
   material:
   - item: ruby dust
-    cost: 1500 gp
+    cost: 1500
     consumed: true
   range: 100
   school: "9e92d8db-7de8-5268-ab02-3c0906eb475b"
@@ -431723,7 +431725,7 @@ spells:
   level: 2
   material:
   - item: small silver horn
-    cost: 10 gp
+    cost: 10
     consumed: true
   range: 30
   ritual: true
@@ -431805,7 +431807,7 @@ spells:
   level: 3
   material:
   - item: incense mixed with humanoid blood
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 60
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
@@ -432104,7 +432106,7 @@ spells:
   material:
   - item: vial of blood
   - item: obsidian chalice
-    cost: 665 gp
+    cost: 665
   range: 60
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
   slug: devil-binding
@@ -432165,7 +432167,7 @@ spells:
   level: 6
   material:
   - item: holy symbol
-    cost: 5 gp
+    cost: 5
   range: 120
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
   shape_size: 60
@@ -432513,7 +432515,7 @@ spells:
   level: 3
   material:
   - item: treatise
-    cost: 250 gp
+    cost: 250
   range: 0
   range_unit: self
   school: "a385049d-df1b-5b2b-90ab-f6962f33d9cf"
@@ -432883,7 +432885,8 @@ spells:
   level: 5
   material:
   - item: melee weapon with which you are proficient
-    cost: 1 sp
+    cost: 1
+    currency: sp
   range: 30
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
   slug: flickering-strikes
@@ -433278,7 +433281,7 @@ spells:
   level: 7
   material:
   - item: gem dust, dependent on effect
-    cost: 500 gp
+    cost: 500
     consumed: true
   range: 0
   range_unit: touch
@@ -433876,7 +433879,8 @@ spells:
   level: 1
   material:
   - item: length of wire, string, cord, or rope
-    cost: 5 sp
+    cost: 5
+    currency: sp
     consumed: true
   range: 5
   saving_throw_ability: dexterity
@@ -435027,7 +435031,7 @@ spells:
   level: 7
   material:
   - item: thread of flax covered with powder from precious gems worth at least 1000 gp per target
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 0
   range_unit: touch
@@ -435100,7 +435104,7 @@ spells:
   - item: sculpted or painted likeness of the target
     consumed: true
   - item: black emeralds worth at least 200 gp per Hit Die of the target
-    cost: 200 gp
+    cost: 200
     consumed: true
   range: 30
   saving_throw_ability: wisdom
@@ -435132,7 +435136,7 @@ spells:
   level: 1
   material:
   - item: lead-based ink
-    cost: 10 gp
+    cost: 10
     consumed: true
   range: 0
   range_unit: touch
@@ -435325,7 +435329,7 @@ spells:
   level: 7
   material:
   - item: tiny ornate container
-    cost: 500 gp
+    cost: 500
   range: 0
   range_unit: self
   saving_throw_ability: charisma
@@ -435357,7 +435361,8 @@ spells:
   level: 3
   material:
   - item: piece of ammunition or weapon
-    cost: 1 cp
+    cost: 1
+    currency: cp
   range: 0
   range_unit: touch
   saving_throw_ability: dexterity
@@ -435453,7 +435458,7 @@ spells:
   level: 3
   material:
   - item: silver powder
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 0
   range_unit: touch
@@ -435709,7 +435714,7 @@ spells:
   level: 2
   material:
   - item: set of fine animal statuettes
-    cost: 200 gp
+    cost: 200
   range: 60
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
   slug: summon-animal-spirit
@@ -435779,7 +435784,7 @@ spells:
   level: 4
   material:
   - item: stone or iron statuette
-    cost: 400 gp
+    cost: 400
   range: 60
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
   slug: summon-golem
@@ -435852,7 +435857,7 @@ spells:
   level: 3
   material:
   - item: jeweled skull statuette
-    cost: 300 gp
+    cost: 300
   range: 60
   school: "f84a4253-0c6e-55d3-8281-222dd7d9843b"
   slug: summon-grave-spirit
@@ -436145,10 +436150,10 @@ spells:
   level: 5
   material:
   - item: rare gems
-    cost: 250 gp
+    cost: 250
     consumed: true
   - item: jeweled notebook
-    cost: 200 gp
+    cost: 200
   range: 0
   range_unit: self
   ritual: true
@@ -436294,7 +436299,7 @@ spells:
   level: 5
   material:
   - item: two divinatory tools to indicate direction or display an image, such as a pendulum and a mirror
-    cost: 100 gp
+    cost: 100
   range: 0
   range_unit: self
   school: "a385049d-df1b-5b2b-90ab-f6962f33d9cf"
@@ -436994,7 +436999,7 @@ spells:
   level: 2
   material:
   - item: gold dust
-    cost: 25 gp
+    cost: 25
     consumed: true
   range: 0
   range_unit: touch
@@ -437023,7 +437028,7 @@ spells:
   level: 7
   material:
   - item: miniature sword
-    cost: 250 gp
+    cost: 250
   range: 90
   school: "9e92d8db-7de8-5268-ab02-3c0906eb475b"
   slug: arcane-sword
@@ -437079,10 +437084,10 @@ spells:
   level: 9
   material:
   - item: jacinth worth 1,000 gp (per target)
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   - silver bar worth 100 gp (per target)
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 10
   school: "f84a4253-0c6e-55d3-8281-222dd7d9843b"
@@ -437120,7 +437125,7 @@ spells:
   level: 2
   material:
   - item: specially marked sticks, bones, cards, or other divinatory tokens
-    cost: 25 gp
+    cost: 25
   range: 0
   range_unit: self
   ritual: true
@@ -437170,7 +437175,7 @@ spells:
   level: 5
   material:
   - item: agate
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 0
   range_unit: touch
@@ -437478,7 +437483,7 @@ spells:
   level: 1
   material:
   - item: Holy Symbol
-    cost: 5 gp
+    cost: 5
   range: 30
   school: "9569b5a6-8fde-5ef2-9ebb-07e42cad79a7"
   slug: bless
@@ -437900,7 +437905,7 @@ spells:
   level: 1
   material:
   - item: diamond
-    cost: 50 gp
+    cost: 50
   range: 90
   school: "9e92d8db-7de8-5268-ab02-3c0906eb475b"
   slug: chromatic-orb
@@ -437935,7 +437940,7 @@ spells:
   level: 6
   material:
   - item: powder of a crushed black pearl
-    cost: 500 gp
+    cost: 500
   range: 150
   saving_throw_ability: constitution
   school: "f84a4253-0c6e-55d3-8281-222dd7d9843b"
@@ -437965,7 +437970,7 @@ spells:
   level: 3
   material:
   - item: focus, either a jeweled horn (hearing) or glass eye (seeing)
-    cost: 100 gp
+    cost: 100
   range: 5280
   school: "a385049d-df1b-5b2b-90ab-f6962f33d9cf"
   slug: clairvoyance
@@ -437988,10 +437993,10 @@ spells:
   level: 8
   material:
   - item: diamond
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   - item: sealable vessel that is large enough to hold the creature being cloned
-    cost: 2000 gp
+    cost: 2000
   range: 0
   range_unit: touch
   school: "f84a4253-0c6e-55d3-8281-222dd7d9843b"
@@ -438582,7 +438587,7 @@ spells:
   level: 6
   material:
   - item: gem-encrusted statuette of yourself
-    cost: 1500 gp
+    cost: 1500
   range: 0
   range_unit: self
   school: "d0ac1fb8-54cf-5b85-a961-0988dc8bd150"
@@ -438608,7 +438613,7 @@ spells:
   level: 2
   material:
   - item: ruby dust
-    cost: 50 gp
+    cost: 50
     consumed: true
   range: 0
   range_unit: touch
@@ -438834,7 +438839,7 @@ spells:
   level: 6
   material:
   - item: one black onyx stone for each corpse
-    cost: 150 gp
+    cost: 150
   range: 10
   school: "f84a4253-0c6e-55d3-8281-222dd7d9843b"
   slug: create-undead
@@ -439416,7 +439421,7 @@ spells:
   level: 4
   material:
   - item: incense
-    cost: 25 gp
+    cost: 25
     consumed: true
   range: 0
   range_unit: self
@@ -440273,7 +440278,7 @@ spells:
   level: 1
   material:
   - item: burning incense
-    cost: 10 gp
+    cost: 10
     consumed: true
   range: 10
   ritual: true
@@ -440344,7 +440349,7 @@ spells:
   level: 6
   material:
   - item: set of divination tools, such as cards or runes
-    cost: 100 gp
+    cost: 100
   range: 0
   range_unit: self
   school: "a385049d-df1b-5b2b-90ab-f6962f33d9cf"
@@ -440801,7 +440806,7 @@ spells:
   level: 6
   material:
   - item: ruby dust
-    cost: 1000 gp
+    cost: 1000
   range: 0
   range_unit: touch
   ritual: true
@@ -440838,7 +440843,7 @@ spells:
   level: 7
   material:
   - item: ruby dust
-    cost: 1500 gp
+    cost: 1500
     consumed: true
   range: 100
   saving_throw_ability: charisma
@@ -441025,7 +441030,7 @@ spells:
   level: 9
   material:
   - item: diamond
-    cost: 5000 gp
+    cost: 5000
   range: 60
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
   slug: gate
@@ -441231,7 +441236,7 @@ spells:
   level: 3
   material:
   - item: powdered diamond
-    cost: 200 gp
+    cost: 200
     consumed: true
   range: 0
   range_unit: touch
@@ -441339,7 +441344,7 @@ spells:
   level: 5
   material:
   - item: diamond dust
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 0
   range_unit: touch
@@ -441404,7 +441409,7 @@ spells:
   level: 6
   material:
   - item: silver rod
-    cost: 10 gp
+    cost: 10
   range: 0
   range_unit: touch
   school: "d0ac1fb8-54cf-5b85-a961-0988dc8bd150"
@@ -441535,7 +441540,7 @@ spells:
   level: 5
   material:
   - item: incense
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 0
   range_unit: touch
@@ -441794,7 +441799,7 @@ spells:
   level: 6
   material:
   - item: gem-encrusted bowl
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   name: Heroes' Feast
   range: 0
@@ -442035,7 +442040,7 @@ spells:
   level: 8
   material:
   - item: reliquary
-    cost: 1000 gp
+    cost: 1000
   range: 0
   range_unit: self
   school: "d0ac1fb8-54cf-5b85-a961-0988dc8bd150"
@@ -442214,7 +442219,7 @@ spells:
   level: 1
   material:
   - item: pearl
-    cost: 100 gp
+    cost: 100
   range: 0
   range_unit: touch
   ritual: true
@@ -442241,7 +442246,7 @@ spells:
   level: 1
   material:
   - item: ink
-    cost: 10 gp
+    cost: 10
     consumed: true
   range: 0
   range_unit: touch
@@ -442280,7 +442285,7 @@ spells:
   level: 9
   material:
   - item: statuette of the target
-    cost: 5000 gp
+    cost: 5000
   range: 30
   saving_throw_ability: wisdom
   school: "d0ac1fb8-54cf-5b85-a961-0988dc8bd150"
@@ -442414,7 +442419,7 @@ spells:
   level: 6
   material:
   - item: sapphire
-    cost: 1000 gp
+    cost: 1000
   range: 0
   range_unit: touch
   ritual: true
@@ -442571,10 +442576,10 @@ spells:
   level: 5
   material:
   - item: incense
-    cost: 250 gp
+    cost: 250
     consumed: true
   - item: four ivory strips worth 50 gp each
-    cost: 50 gp
+    cost: 50
   range: 0
   range_unit: self
   school: "a385049d-df1b-5b2b-90ab-f6962f33d9cf"
@@ -442914,7 +442919,7 @@ spells:
   level: 3
   material:
   - item: salt and powdered silver
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 10
   saving_throw_ability: charisma
@@ -442939,7 +442944,7 @@ spells:
   level: 6
   material:
   - item: gem, crystal, or reliquary
-    cost: 500 gp
+    cost: 500
   range: 0
   range_unit: self
   saving_throw_ability: charisma
@@ -443006,7 +443011,7 @@ spells:
   level: 2
   material:
   - item: jade dust
-    cost: 10 gp
+    cost: 10
     consumed: true
   range: 30
   ritual: true
@@ -443072,7 +443077,7 @@ spells:
   level: 7
   material:
   - item: miniature door
-    cost: 15 gp
+    cost: 15
   range: 300
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
   shape_size: 10
@@ -443679,7 +443684,7 @@ spells:
   level: 3
   material:
   - item: pinch of diamond dust
-    cost: 25 GP
+    cost: 25
     consumed: true
   range: 0
   range_unit: touch
@@ -443873,7 +443878,7 @@ spells:
   level: 5
   material:
   - item: jewel
-    cost: 1000 GP
+    cost: 1000
     consumed: true
   range: 60
   saving_throw_ability: charisma
@@ -443902,7 +443907,7 @@ spells:
   level: 7
   material:
   - item: forked, metal rod attuned to a plane of existence
-    cost: 250 gp
+    cost: 250
     consumed: true
   range: 0
   range_unit: touch
@@ -444323,7 +444328,7 @@ spells:
   level: 6
   material:
   - item: jade dust
-    cost: 25 gp
+    cost: 25
   range: 120
   school: "39a360ae-1483-5f43-bb87-3a41e681171a"
   shape_size: 30
@@ -444350,7 +444355,7 @@ spells:
   level: 7
   material:
   - item: statuette of yourself
-    cost: 5 gp
+    cost: 5
   range: 2640000
   school: "39a360ae-1483-5f43-bb87-3a41e681171a"
   slug: project-image
@@ -444404,7 +444409,7 @@ spells:
   level: 1
   material:
   - item: flask of Holy Water
-    cost: 25 gp
+    cost: 25
     consumed: true
   range: 0
   range_unit: touch
@@ -444481,7 +444486,7 @@ spells:
   level: 5
   material:
   - item: diamond
-    cost: 500 gp
+    cost: 500
     consumed: true
   range: 0
   range_unit: touch
@@ -444645,7 +444650,7 @@ spells:
   level: 5
   material:
   - item: rare oils
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 0
   range_unit: touch
@@ -444743,7 +444748,7 @@ spells:
   level: 7
   material:
   - item: diamond
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 0
   range_unit: touch
@@ -444798,7 +444803,7 @@ spells:
   level: 3
   material:
   - item: diamond
-    cost: 300 gp
+    cost: 300
     consumed: true
   range: 0
   range_unit: touch
@@ -444963,7 +444968,7 @@ spells:
   level: 5
   material:
   - item: focus, such as a crystal ball, mirror, or water-filled font
-    cost: 1000 gp
+    cost: 1000
   range: 0
   range_unit: self
   saving_throw_ability: wisdom
@@ -445029,9 +445034,9 @@ spells:
   level: 4
   material:
   - item: chest, 3 feet by 2 feet by 2 feet, constructed from rare materials
-    cost: 5000 gp
+    cost: 5000
   - item: tiny replica of the chest made from the same materials
-    cost: 50 gp
+    cost: 50
   range: 0
   range_unit: touch
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
@@ -445128,7 +445133,7 @@ spells:
   level: 7
   material:
   - item: gem dust
-    cost: 5000 gp
+    cost: 5000
     consumed: true
   range: 0
   range_unit: touch
@@ -445155,7 +445160,7 @@ spells:
   level: 9
   material:
   - item: jade circlet
-    cost: 1500 gp
+    cost: 1500
   range: 0
   range_unit: self
   school: "93e38caa-1fd8-5b1d-9308-40e8fb02fa09"
@@ -445428,7 +445433,7 @@ spells:
   level: 7
   material:
   - item: powdered ruby
-    cost: 1500 gp
+    cost: 1500
     consumed: true
   range: 0
   range_unit: touch
@@ -445912,7 +445917,7 @@ spells:
   level: 4
   material:
   - item: diamond dust
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 0
   range_unit: touch
@@ -446013,7 +446018,7 @@ spells:
   level: 5
   material:
   - item: object with the image of a dragon engraved on it
-    cost: 500 gp
+    cost: 500
   range: 60
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
   slug: summon-dragon
@@ -446122,7 +446127,7 @@ spells:
   level: 7
   material:
   - item: powdered diamond
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 0
   range_unit: touch
@@ -446255,7 +446260,7 @@ spells:
   level: 5
   material:
   - item: rare inks
-    cost: 50 gp
+    cost: 50
     consumed: true
   range: 10
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
@@ -446523,7 +446528,7 @@ spells:
   level: 9
   material:
   - item: diamonds
-    cost: 25000 gp
+    cost: 25000
     consumed: true
   range: 0
   range_unit: touch
@@ -446552,7 +446557,7 @@ spells:
   level: 6
   material:
   - item: mushroom powder
-    cost: 25 gp
+    cost: 25
     consumed: true
   range: 0
   range_unit: touch
@@ -446589,7 +446594,8 @@ spells:
   level: 0
   material:
   - item: weapon with which you have proficiency and that is
-    cost: 1 cp
+    cost: 1
+    currency: cp
   range: 0
   range_unit: self
   school: "a385049d-df1b-5b2b-90ab-f6962f33d9cf"
@@ -446932,7 +446938,7 @@ spells:
   level: 2
   material:
   - item: pair of platinum rings worth 50 gp each, which you and the target must wear for the duration
-    cost: 100 gp
+    cost: 100
   range: 0
   range_unit: touch
   school: "d0ac1fb8-54cf-5b85-a961-0988dc8bd150"
@@ -447752,7 +447758,7 @@ spells:
   level: 5
   material:
   - item: powdered gemstones
-    cost: 50 gp
+    cost: 50
     consumed: true
   range: 30
   school: "93e38caa-1fd8-5b1d-9308-40e8fb02fa09"
@@ -447895,7 +447901,7 @@ spells:
   level: 4
   material:
   - item: bottle of elvish wine
-    cost: 25 gp
+    cost: 25
     consumed: true
   range: 30
   ritual: true
@@ -447941,7 +447947,7 @@ spells:
   level: 3
   material:
   - item: emerald
-    cost: 25 gp
+    cost: 25
   range: 60
   saving_throw_ability: wisdom
   school: "9569b5a6-8fde-5ef2-9ebb-07e42cad79a7"
@@ -447983,7 +447989,7 @@ spells:
   material:
   - item: rose cut within the past 24 hours
   - item: ritual oils
-    cost: 100 gp
+    cost: 100
     consumed: true
   range: 0
   range_unit: touch
@@ -448389,7 +448395,7 @@ spells:
   level: 6
   material:
   - item: a diamond, metal scraps, and screws
-    cost: 1000 gp
+    cost: 1000
     consumed: true
   range: 60
   saving_throw_ability: dexterity
@@ -450096,7 +450102,7 @@ spells:
   level: 4
   material:
   - item: metal horn
-    cost: 50 gp
+    cost: 50
   range: 0
   range_unit: self
   saving_throw_ability: wisdom
@@ -450126,7 +450132,7 @@ spells:
   level: 7
   material:
   - item: jeweled dagger
-    cost: 500 gp
+    cost: 500
     consumed: true
   range: 30
   saving_throw_ability: strength
@@ -451111,7 +451117,7 @@ spells:
   level: 5
   material:
   - item: ivory
-    cost: 500 gp
+    cost: 500
   range: 60
   school: "433b85d6-0bc2-52d9-8a6a-342ec4bc1a4b"
   slug: skull-road
