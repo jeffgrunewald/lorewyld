@@ -69,3 +69,9 @@ lorewyld/
 - [API Reference](docs/API.md)
 - [Development Guide](docs/DEVELOPMENT.md)
 - [Deployment Guide](docs/DEPLOYMENT.md)
+
+## License
+
+- **Software:** Copyright (c) 2026 Lorewyld. GNU Affero General Public License, version 3 only. See [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md).
+- **Game content:** the content in [content/](content/) uses the Creative Commons Attribution 4.0 License or the Open Game License 1.0a. See [content/NOTICE.md](content/NOTICE.md).
+- **Name, logo, and app icon:** all rights reserved.
